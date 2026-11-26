@@ -413,3 +413,35 @@ describe("çıkış", () => {
     expect(r.fail).toBe("düz metin hata");
   });
 });
+
+describe("YS_LOCALE ile İtalyanca CLI", () => {
+  afterEach(() => {
+    delete process.env.YS_LOCALE;
+  });
+
+  it("yardım, stiller, sağlayıcılar, plan ve hatalar İtalyanca; pipeline günlüğü İtalyanca ister", async () => {
+    process.env.YS_LOCALE = "it";
+    expect((await cli("--help")).out).toContain("Uso: pnpm ys <comando>");
+    expect((await cli("styles")).out).toContain(STYLE_PACKS[0]!.name.it);
+    fake.state.providers = [provider({ id: "comfy:flux", local: true, price: { unit: "free" } })];
+    fake.state.skipped = ["eleven:*"];
+    const p = await cli("providers");
+    expect(p.out).toContain("Fornitori attivi:");
+    expect(p.out).toMatch(/comfy:flux\s+q=0\.75 {2}gratuito/);
+    expect(p.out).toContain("Saltati:\n  eleven:*");
+    expect((await cli("plan", "--cap", "t2i")).out).toBe("Nessun fornitore adatto.");
+    const unknown = await cli("uç");
+    expect(unknown.err).toContain("Comando sconosciuto: uç");
+    expect(unknown.err).toContain("Uso:");
+    expect((await cli("sfx", "--budget", "5")).fail).toBe("--budget richiede anche --episode <id>");
+    await cli("styles", "samples", "noir");
+    expect(fake.state.pipelines.at(-1)).toMatchObject({ locale: "it" });
+  });
+
+  it("tanınmayan dil Türkçeye düşer; İngilizce de seçilebilir", async () => {
+    process.env.YS_LOCALE = "xx";
+    expect((await cli("--help")).out).toContain("Kullanım: pnpm ys <komut>");
+    process.env.YS_LOCALE = "en";
+    expect((await cli("--help")).out).toContain("Usage: pnpm ys <command>");
+  });
+});

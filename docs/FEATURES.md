@@ -175,9 +175,11 @@ shown separately and do not count toward the cap.
 The Studio **Models** page sets which Claude model each agent uses (for example Sonnet instead of Haiku for
 the quality gate).
 
-## Bilingual Studio
+## Studio languages
 
-The Studio is in Turkish and English. Videos can be in any language the voice provider supports. Foreign names
+The Studio is in Turkish, English and Italian (the language switch in the top bar; a browser asking for Turkish or
+Italian gets it). Log lines, errors and estimates follow the chosen language, and so does the CLI with
+`YS_LOCALE=en|it`. Videos can be in any language the voice provider supports. Foreign names
 and terms are read the way speakers of the narration language say them: before the voice-over, a built-in list
 and a cheap agent turn them into respellings for the voice (a Turkish narration says "C++" as "si pılas
 pılas", not "ce artı artı"), while the captions keep the original spelling and the lips follow the spoken
@@ -186,6 +188,13 @@ form.
 In Turkish, numbers are written with digits and read by rule: "II. Mehmed" → "ikinci Mehmed", "1,5 milyon" →
 "bir buçuk milyon", "%75" → "yüzde yetmiş beş", "3/4" → "dörtte üç", "$1 milyarlık" → "bir milyar dolarlık",
 "1452–1481" → "… ile …", "vb." → "ve benzeri".
+
+In Italian (`--lang it`, or *Italiano* in the form) the same happens with Italian rules: "Enrico VIII" →
+"Enrico ottavo", "Elisabetta II" → "Elisabetta seconda", "XIX secolo" → "diciannovesimo secolo", "1,5 milioni"
+→ "uno virgola cinque milioni", "$10 milioni" → "dieci milioni di dollari", "75%" → "settantacinque per cento",
+"3/4" → "tre quarti", "1939-1945" → "dal … al …", "1° gennaio" → "primo gennaio", "44 a.C." → "avanti Cristo",
+"ecc." → "eccetera". Foreign terms get Italian respellings ("C++" → "ci più più", "IBM" → "i bi emme"), also
+after an elided article ("l'iPhone" → "l'aifon"), and accented vowels shape the lips and count as syllables.
 
 Abbreviations a narrator reads out in full are expanded with the suffix rebuilt by Turkish grammar: "TBMM'nin"
 → "Türkiye Büyük Millet Meclisi'nin", "ABD'ye" → "Amerika Birleşik Devletleri'ne", "BM'ye" → "Birleşmiş

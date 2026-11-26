@@ -1,3 +1,4 @@
+import { foldCase } from "./fold.ts";
 import { z } from "zod";
 import { FigureSpec } from "./figure.ts";
 import { MapLabel } from "./geo.ts";
@@ -366,10 +367,10 @@ export const VectorText = z.object({
 });
 export type VectorText = z.infer<typeof VectorText>;
 
-/** Etiket bir kişinin adı mı: biri ötekini içeriyorsa (büyük/küçük harf duyarsız; "Babbage" ↔ "Charles Babbage"). */
+/** Etiket bir kişinin adı mı: biri ötekini içeriyorsa (büyük/küçük harf duyarsız, fold.ts; "Babbage" ↔ "Charles Babbage"). */
 export function namesMatch(name: string, label: string): boolean {
-  const a = name.trim().toLocaleLowerCase("tr");
-  const b = label.trim().toLocaleLowerCase("tr");
+  const a = foldCase(name.trim());
+  const b = foldCase(label.trim());
   return a.length > 2 && b.length > 2 && (a.includes(b) || b.includes(a));
 }
 

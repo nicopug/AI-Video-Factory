@@ -43,6 +43,10 @@ describe("library discovery and recorded-state queues", () => {
     expect(filterLibrary(rows, filters)[0]!.id).toBe("item-119");
     expect(filterLibrary(rows, { ...filters, sort: "oldest" })[0]!.id).toBe("item-000");
     expect(filterLibrary(rows, { series: "-" }).map(e => e.id)).toEqual(["other"]);
+    // İtalyanca başlık küçük harfli ve aksansız aramayla bulunur (Türkçe küçültme "I"yı "ı" yapıyordu).
+    const italian = [episode("it", {}, { topic: "La città d'Italia", series: "Storia d'Italia" })];
+    expect(filterLibrary(italian, libraryFilters({ q: "citta d'italia", series: "storia d'italia" })).map(e => e.id)).toEqual(["it"]);
+    expect(filterLibrary(italian, { q: "" })).toHaveLength(1);
     expect(filterLibrary(rows, { queue: "ready" })).toEqual([]);
     expect(filterLibrary(rows, { status: "running" })).toEqual([]);
     expect(filterLibrary(rows, { series: "absent" })).toEqual([]);

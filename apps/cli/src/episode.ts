@@ -4,7 +4,8 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { BudgetTier, DRAFT_REVIEW } from "@ys/core";
+import { BudgetTier, DRAFT_REVIEW, LocalizedError, msg } from "@ys/core";
+import { say } from "./locale.ts";
 import {
   approve,
   describeScene,
@@ -75,7 +76,7 @@ export interface EpisodeArgs {
 
 const parseStage = (s: string | undefined): Stage | undefined => {
   if (s === undefined) return undefined;
-  if (!(STAGES as readonly string[]).includes(s)) throw new Error(`Geçersiz aşama: ${s} (${STAGES.join(", ")})`);
+  if (!(STAGES as readonly string[]).includes(s)) throw new LocalizedError(msg("cli.err.stage", { stage: s, stages: STAGES.join(", ") }));
   return s as Stage;
 };
 
@@ -87,34 +88,34 @@ export async function episodeCommand(
 ): Promise<void> {
   switch (sub) {
     case "audit-voice": {
-      if (!id) throw new Error("bölüm kimliği gerekli");
+      if (!id) throw new LocalizedError(msg("cli.err.id"));
       const state = await pipeline.auditVoice(id);
       printSummary(state);
-      console.log(`Konuşma denetimi: ${state.voiceAudit!.status}, ${state.voiceAudit!.findingsCount} bulgu`);
-      if (state.voiceAudit?.status !== "complete") throw new Error("Konuşma denetimi tamamlanamadı; rapordaki atlanan ve başarısız kontrolleri inceleyin.");
+      console.log(say(msg("cli.voiceAudit", { status: state.voiceAudit!.status, n: state.voiceAudit!.findingsCount })));
+      if (state.voiceAudit?.status !== "complete") throw new LocalizedError(msg("cli.err.voiceAudit"));
       return;
     }
     case "rewrite-script": {
-      if (!id) throw new Error("bölüm kimliği gerekli");
+      if (!id) throw new LocalizedError(msg("cli.err.id"));
       printSummary(await pipeline.rewriteScript(id));
       return;
     }
     case "compare-style": {
-      if (!id) throw new Error("bölüm kimliği gerekli");
+      if (!id) throw new LocalizedError(msg("cli.err.id"));
       const state = await pipeline.compareStyle(id);
       printSummary(state);
-      if (state.render?.styleComparison?.status !== "complete") throw new Error("Stil karşılaştırması tamamlanamadı; rapor ayrıntılarına bakın.");
+      if (state.render?.styleComparison?.status !== "complete") throw new LocalizedError(msg("cli.err.styleComparison"));
       return;
     }
     case "audit": {
-      if (!id) throw new Error("bölüm kimliği gerekli");
+      if (!id) throw new LocalizedError(msg("cli.err.id"));
       const state = await pipeline.auditRender(id, args.short ? "short" : "main");
       printSummary(state);
-      if ((args.short ? state.short : state.render)?.audit?.status !== "complete") throw new Error("Video denetimi tamamlanamadı; bölümdeki denetim ayrıntılarına bakın.");
+      if ((args.short ? state.short : state.render)?.audit?.status !== "complete") throw new LocalizedError(msg("cli.err.audit"));
       return;
     }
     case "shorts": {
-      if (!id || !args.candidates?.trim()) throw new Error("Kullanım: episode shorts <analiz kimliği> --candidates c1,c2 [--review] [--no-music]");
+      if (!id || !args.candidates?.trim()) throw new LocalizedError(msg("cli.usage.shorts"));
       const picks = args.candidates.split(",").map((s) => s.trim()).filter(Boolean);
       const created = await pipeline.createYoutubeShorts(id, picks, { review: args.review === true, music: !args.noMusic });
       for (const s of created) console.log(s.id);
@@ -149,7 +150,7 @@ export async function episodeCommand(
         return;
       }
       if (args.film) {
-        if (!args.topic?.trim()) throw new Error("--topic gerekli (filmin brifi)");
+        if (!args.topic?.trim()) throw new LocalizedError(msg("cli.err.filmTopic"));
         const state = await pipeline.createMotion(
           {
             topic: args.topic.trim(),
@@ -196,11 +197,11 @@ export async function episodeCommand(
         console.log(state.id);
         return;
       }
-      if (!args.topic) throw new Error("--topic gerekli");
+      if (!args.topic) throw new LocalizedError(msg("cli.err.topic"));
       const minutes = positive("--minutes", args.minutes ?? 3);
       const budget = positive("--budget", args.budget ?? 10);
       const clips = Number(args.clips ?? 0);
-      if (!Number.isFinite(clips) || clips < 0 || clips > 1) throw new Error("--clips 0 ile 1 arasında olmalı");
+      if (!Number.isFinite(clips) || clips < 0 || clips > 1) throw new LocalizedError(msg("cli.err.clips"));
       const state = await pipeline.create({
         topic: args.topic,
         lang: args.lang ?? "tr",
@@ -231,12 +232,12 @@ export async function episodeCommand(
       return;
     }
     case "preview": {
-      if (!id) throw new Error("bölüm kimliği gerekli");
+      if (!id) throw new LocalizedError(msg("cli.err.id"));
       printSummary(await pipeline.previewConcept(id));
       return;
     }
     case "approve": {
-      if (!id || (args.gate !== "script" && args.gate !== "concept" && args.gate !== "preview")) throw new Error("Kullanım: episode approve <id> script|concept|preview");
+      if (!id || (args.gate !== "script" && args.gate !== "concept" && args.gate !== "preview")) throw new LocalizedError(msg("cli.usage.approve"));
       const state = await pipeline.load(id);
       approve(state, args.gate);
       await pipeline.save(state);
@@ -245,7 +246,7 @@ export async function episodeCommand(
     }
     case "select": {
       const [entityId, index] = (args.pick ?? "").split("=");
-      if (!id || !entityId || index === undefined) throw new Error("Kullanım: episode select <id> <varlık>=<sıra>  (örn. c1=2)");
+      if (!id || !entityId || index === undefined) throw new LocalizedError(msg("cli.usage.select"));
       const state = await pipeline.load(id);
       selectCandidate(state, entityId, Number(index));
       await pipeline.save(state);
@@ -253,7 +254,7 @@ export async function episodeCommand(
       return;
     }
     case "run": {
-      if (!id) throw new Error("bölüm kimliği gerekli");
+      if (!id) throw new LocalizedError(msg("cli.err.id"));
       const state = await pipeline.run(id, {
         until: parseStage(args.until),
         from: parseStage(args.from),
@@ -263,18 +264,18 @@ export async function episodeCommand(
       return;
     }
     case "show": {
-      if (!id) throw new Error("bölüm kimliği gerekli");
+      if (!id) throw new LocalizedError(msg("cli.err.id"));
       printSummary(await pipeline.load(id));
       return;
     }
     default:
-      throw new Error("Kullanım: episode new|run|show|preview|approve|select|audit|shorts");
+      throw new LocalizedError(msg("cli.usage.episode"));
   }
 }
 
 function parseMotion(m: string | undefined): MotionMode | undefined {
   if (m === undefined) return undefined;
-  if (m !== "animated" && m !== "mixed" && m !== "still" && m !== "vector") throw new Error("--motion animated|mixed|still|vector");
+  if (m !== "animated" && m !== "mixed" && m !== "still" && m !== "vector") throw new LocalizedError(msg("cli.err.motion"));
   return m;
 }
 
@@ -288,45 +289,45 @@ const clock = (ms: number) => {
 };
 
 function printSummary(s: EpisodeState): void {
-  console.log(`Bölüm:   ${s.id}`);
-  console.log(`Konu:    ${s.input.topic} (${s.input.lang}, ${s.input.targetSec} sn, ${s.input.tier}, ${s.input.motionMode ?? "mixed"})`);
-  if (s.story) console.log(`Başlık:  ${s.story.title}`);
-  console.log(`Aşamalar: ${STAGES.map((st) => (s.done[st] ? `✓${st}` : `·${st}`)).join(" ")}`);
-  if (s.waitingFor) console.log(`⏸ Onay bekleniyor: ${s.waitingFor}  →  pnpm ys episode approve ${s.id} ${s.waitingFor}`);
+  console.log(say(msg("cli.show.episode", { id: s.id })));
+  console.log(say(msg("cli.show.topic", { topic: s.input.topic, lang: s.input.lang, sec: s.input.targetSec, tier: s.input.tier, mode: s.input.motionMode ?? "mixed" })));
+  if (s.story) console.log(say(msg("cli.show.title", { title: s.story.title })));
+  console.log(say(msg("cli.show.stages", { stages: STAGES.map((st) => (s.done[st] ? `✓${st}` : `·${st}`)).join(" ") })));
+  if (s.waitingFor) console.log(say(msg("cli.show.waiting", { gate: s.waitingFor, id: s.id })));
   // Otomatik onaylı bölüm de barajı geçemeyen sahne varken render'da durur: hangi sahnelerin tuttuğu yazılır.
   const below = s.waitingFor === "preview" ? draftBelow(s) : [];
   if (below.length) {
-    const scenes = below.map((b) => `${b.sceneId} (${b.worst === null ? "denetlenemedi" : `en kötü ${b.worst}/10`}${b.worst !== null && b.unreviewed ? `, ${b.unreviewed} kare denetlenemedi` : ""})`);
-    console.log(`  ${DRAFT_REVIEW.passAtLeast} barajını geçemeyen sahneler: ${scenes.join(", ")}`);
+    const scenes = below.map((b) => `${b.sceneId} (${say(b.worst === null ? msg("cli.show.unreviewed") : msg("cli.show.worst", { score: b.worst }))}${b.worst !== null && b.unreviewed ? say(msg("cli.show.unreviewedFrames", { n: b.unreviewed })) : ""})`);
+    console.log(say(msg("cli.show.below", { min: DRAFT_REVIEW.passAtLeast, scenes: scenes.join(", ") })));
   }
   if (s.cast) {
     for (const e of [...s.cast.characters, ...s.cast.locations]) {
       const n = s.concept?.candidates[e.id]?.length ?? 0;
       const sel = s.concept?.selected[e.id];
       const idx = sel ? s.concept!.candidates[e.id]!.findIndex((c) => c.key === sel.key) : -1;
-      console.log(`  ${e.id} ${e.name}: ${n} aday${idx >= 0 ? `, seçili #${idx}` : ""}`);
+      console.log(say(msg("cli.show.candidates", { id: e.id, name: e.name, n, selected: idx >= 0 ? msg("cli.show.selected", { n: idx }) : "" })));
     }
   }
-  if (s.shots) console.log(`Çekim:   ${s.shots.length} (${Object.keys(s.keyframes ?? {}).length} keyframe, ${Object.keys(s.clips ?? {}).length} klip)`);
+  if (s.shots) console.log(say(msg("cli.show.shots", { shots: s.shots.length, keyframes: Object.keys(s.keyframes ?? {}).length, clips: Object.keys(s.clips ?? {}).length })));
   const report = s.youtube?.report;
   if (report) {
-    console.log(`Analiz:  ${report.scenes.length} sahne, ${report.cuts.length} kesim önerisi, ${report.candidates.length} Short adayı`);
+    console.log(say(msg("cli.show.analysis", { scenes: report.scenes.length, cuts: report.cuts.length, candidates: report.candidates.length })));
     for (const c of report.candidates) {
       const parts = c.segments.map((p) => `${clock(p.fromMs)}–${clock(p.toMs)}`).join(", ");
       const made = s.youtube!.shorts?.find((x) => x.candidate === c.id)?.episodeId;
-      console.log(`  ${c.id} [${c.score}/10] ${c.title} (${Math.round(c.durationMs / 1000)} sn: ${parts})${made ? ` → ${made}` : ""}`);
+      console.log(say(msg("cli.show.candidate", { id: c.id, score: c.score, title: c.title, sec: Math.round(c.durationMs / 1000), parts, made: made ? ` → ${made}` : "" })));
     }
-    if (report.candidates.length) console.log(`  Short üret: pnpm ys episode shorts ${s.id} --candidates ${report.candidates[0]!.id}`);
+    if (report.candidates.length) console.log(say(msg("cli.show.makeShort", { id: s.id, candidate: report.candidates[0]!.id })));
   }
   const film = s.motionTimed ?? s.motionFilm;
   if (film) {
     const sec = (film.scenes.reduce((n, x) => n + x.beats, 0) * 60) / film.bpm;
-    console.log(`Film:    ${film.scenes.length} sahne, ${film.bpm} BPM, ${sec.toFixed(1)} sn; ritim: ${film.sections.map((x) => `${x.name} ${x.bars}`).join(" · ")}`);
-    for (const x of film.scenes) console.log(`  ${x.id} ${x.beats} vuruş ${x.transition}/${x.camera}${x.illustrative ? " [temsili veri]" : ""}: ${describeScene(x)}`);
+    console.log(say(msg("cli.show.film", { scenes: film.scenes.length, bpm: film.bpm, sec: sec.toFixed(1), rhythm: film.sections.map((x) => `${x.name} ${x.bars}`).join(" · ") })));
+    for (const x of film.scenes) console.log(say(msg("cli.show.filmScene", { id: x.id, beats: x.beats, transition: x.transition, camera: x.camera, badge: x.illustrative ? msg("cli.show.illustrative") : "", scene: describeScene(x) })));
     for (const i of s.motionLint ?? []) console.log(`  ⚠ ${i.kind}${i.sceneId ? ` ${i.sceneId}` : ""} @${i.atSec}s: ${i.detail}`);
   }
-  console.log(`Ajan maliyeti: $${s.agentCostUsd.toFixed(4)}`);
-  if (s.render) console.log(`Video:   ${s.render.path}`);
+  console.log(say(msg("cli.show.agentCost", { cost: s.agentCostUsd.toFixed(4) })));
+  if (s.render) console.log(say(msg("cli.show.video", { path: s.render.path })));
 }
 
 /**
@@ -403,12 +404,12 @@ export async function renderDemo(pipeline: EpisodePipeline, store: AssetStore): 
 function parseStylePack(v: string | undefined): string {
   if (!v) return STYLE_AUTO;
   if (v === STYLE_AUTO || v === STYLE_CUSTOM || STYLE_PACK_IDS.includes(v)) return v;
-  throw new Error(`--style-pack auto|custom|${STYLE_PACK_IDS.join("|")}`);
+  throw new LocalizedError(msg("cli.err.stylePack", { packs: STYLE_PACK_IDS.join("|") }));
 }
 
 /** Sayı bayrağı: "2,5" ya da "$5" gibi girdiler NaN olup bütçe tavanını kaldırıyordu. */
 export function positive(flag: string, v: string | number): number {
   const n = Number(typeof v === "string" ? v.replace(",", ".") : v);
-  if (!Number.isFinite(n) || n <= 0) throw new Error(`${flag} pozitif bir sayı olmalı (ör. 2.5)`);
+  if (!Number.isFinite(n) || n <= 0) throw new LocalizedError(msg("cli.err.positive", { flag }));
   return n;
 }

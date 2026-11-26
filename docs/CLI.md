@@ -18,6 +18,14 @@ pnpm ys version
 Replace `<id>` with the ID printed by `episode new`. The creation command saves the episode settings;
 `episode run` starts production and uses your configured Claude account and media providers.
 
+### Language
+
+The CLI writes its help, logs, summaries and errors in Turkish by default. Set `YS_LOCALE=en` or
+`YS_LOCALE=it` (in the shell or in `.env`) for English or Italian; jobs the Studio starts inherit the
+variable from the shell that started it. The episode's narration language is separate: `--lang it` makes an
+Italian episode, whose voice stage reads Italian numbers, regnal and century numerals, dates, abbreviations and
+foreign terms (after elided articles too: "l'iPhone") the Italian way.
+
 ### Approvals and resuming
 
 With `--manual`, production pauses for script, concept and preview approval. Inspect the episode in the

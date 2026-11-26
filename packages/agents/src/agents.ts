@@ -31,6 +31,8 @@ export interface EpisodeBrief {
  */
 const WPM_BY_LANG: Record<string, number> = {
   tr: 115,
+  // İtalyanca: kelimeler İngilizceden uzun (ortalama ~2,5 hece), anlatım temposu ~140 kelime/dk.
+  it: 140,
   fi: 110,
   hu: 115,
   de: 125,
@@ -125,6 +127,17 @@ ${RESEARCH_POLICY}`,
 export const NUMBERS_AND_NAMES =
   "Write numbers, years, amounts, percentages and ordinals with digits in the narration language's own conventions (Turkish: 1453, 1,5 milyon, 3.000, %75, II. Mehmed, 19. yüzyıl, 1990'larda; never an English decimal point); the voice stage reads them aloud correctly and the subtitles show the digits. No ≈, ~ or × in the narration: write the word. Keep names of people, companies, products and programming languages in their original spelling (C++, JavaScript, Steve Jobs), and abbreviations as abbreviations (TBMM, ABD, COBOL); never translate, expand or respell them the way they sound: the voice stage decides how each is said.";
 
+/**
+ * İtalyanca anlatımın karşılığı: örnekler İtalyan yazım kuralıyla (ondalık virgül, binlik nokta, yüzde işareti sonda,
+ * hükümdar sıra sayısı adın ardından Roma rakamıyla, yüzyıl Roma rakamıyla, MÖ "a.C."); pipeline numbers-it.ts bu
+ * biçimleri okur.
+ */
+const NUMBERS_AND_NAMES_IT =
+  "Write numbers, years, amounts, percentages and ordinals with digits in Italian conventions (1492, 1,5 milioni, 3.000, 75%, 10 milioni di dollari, Enrico VIII, Elisabetta II, XIX secolo, 44 a.C., anni '80, 1° gennaio; never an English decimal point); the voice stage reads them aloud correctly and the subtitles show the digits. No ≈, ~ or × in the narration: write the word. Keep names of people, companies, products and programming languages in their original spelling (C++, JavaScript, Steve Jobs), and abbreviations as abbreviations (ONU, UE, COBOL, l'IBM); never translate, expand or respell them the way they sound: the voice stage decides how each is said.";
+
+/** Anlatım diline göre sayı ve ad kuralı: İtalyanca kendi örnekleriyle, öbür diller önceki gibi. */
+export const numbersAndNames = (lang: string): string => (lang.split("-")[0]!.toLowerCase() === "it" ? NUMBERS_AND_NAMES_IT : NUMBERS_AND_NAMES);
+
 export function screenwriter(brief: EpisodeBrief, story: StoryOut, deps?: AgentDeps): Promise<AgentResult<ScriptOut>> {
   const wpm = wordsPerMinute(brief);
   const targetWords = Math.round((brief.targetSec / 60) * wpm);
@@ -140,7 +153,7 @@ Rules:
 - Total narration ≈ ${targetWords} words (${wpm} wpm for this voice/language). This is a hard length budget: stay within ±10%. Scenes 20–60 seconds each.
 - Open with the story's hook moment, not a greeting. End every scene with a forward pull (a question, a consequence, a "but") that the next scene answers. Use callbacks to earlier details.
 - No filler ("as we all know", "interestingly"), no repetition of the same fact, rhetorical questions at most once per scene, no calls to subscribe.
-- Narration must be speakable: no brackets, emojis, stage directions or URLs. ${NUMBERS_AND_NAMES}
+- Narration must be speakable: no brackets, emojis, stage directions or URLs. ${numbersAndNames(brief.lang)}
 - visualIntent (English) lists 2–3 concrete visual moments for a simple flat illustration (who is there, what they do, which object matters). location is in English; reuse location names exactly.${lessonsBlock(brief.lessons)}
 ${RESEARCH_POLICY}
 ${SCRIPT_CLAIM_POLICY}`,
@@ -169,7 +182,7 @@ Check and fix:
 - Clarity: could a curious 15-year-old follow every step? Define jargon in passing with an image, not a lecture.
 - Pacing: cut repetition and filler; every scene must move the story; each scene ends with a forward pull.
 - Accuracy: remove or soften any claim that is not well established. Never add new facts you are unsure of.
-- Speakability in ${brief.lang}: short sentences, no tongue-twisters. ${NUMBERS_AND_NAMES}
+- Speakability in ${brief.lang}: short sentences, no tongue-twisters. ${numbersAndNames(brief.lang)}
 - Length: keep total narration ≈ ${targetWords} words (±10%).
 Keep scene ids, beatIds and location names unchanged; you may rewrite narration, emotion and visualIntent. notes: the most important problems you fixed, in English, one line each, phrased as general rules a writer should follow next time.${lessonsBlock(brief.lessons)}
 ${RESEARCH_POLICY}

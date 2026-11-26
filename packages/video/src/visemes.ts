@@ -4,8 +4,10 @@ import type { WordTiming } from "@ys/core";
  * Ağız şekilleri (vizem, 3 Kas): konuşan ağız eskiden çizimin gülümsemesini hecelerle büyütüp küçültüyordu; dudaklar
  * sese hiç uymuyordu. Klasik 2D animasyonun Preston Blair seti (Rhubarb Lip Sync'in A–H + X harfleri): A kapalı
  * (M, B, P), B dişler hafif açık (çoğu ünsüz, İ), C açık (E), D çok açık (A), E yuvarlak (O, Ö), F büzük (U, Ü, W),
- * G üst dişler alt dudakta (F, V), H dil yukarıda (L), X dinlenme. Türkçe yazım sese çok yakın olduğu için ses analizi
- * gerekmez: şekiller anlatımın kelime zamanlarından ve harflerinden çıkar (İngilizcede de yaklaşık doğru).
+ * G üst dişler alt dudakta (F, V), H dil yukarıda (L), X dinlenme. Türkçe ve İtalyanca yazım sese çok yakın olduğu için
+ * ses analizi gerekmez: şekiller anlatımın kelime zamanlarından ve harflerinden çıkar (İngilizcede de yaklaşık doğru).
+ * İtalyanca vurgulu ünlüler (à, è, é, ì, ò, ù) kendi ünlüsünün şeklini alır; eskiden süzgeçte düşüyor, "città"nın son
+ * hecesinde ağız kapalı kalıyordu.
  */
 export type Viseme = "X" | "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H";
 
@@ -19,16 +21,26 @@ export interface VisemeCue {
 const LETTER: Record<string, Viseme> = {
   a: "D",
   â: "D",
+  à: "D",
+  á: "D",
   e: "C",
+  è: "C",
+  é: "C",
   i: "B",
   î: "B",
   ı: "B",
+  ì: "B",
+  í: "B",
   y: "B",
   o: "E",
   ö: "E",
+  ò: "E",
+  ó: "E",
   u: "F",
   û: "F",
   ü: "F",
+  ù: "F",
+  ú: "F",
   w: "F",
   m: "A",
   b: "A",
@@ -38,7 +50,7 @@ const LETTER: Record<string, Viseme> = {
   l: "H",
 };
 
-const VOWEL = /[aâeiîıoöuûü]/;
+const VOWEL = /[aâàáeèéiîıìíoöòóuûüùú]/;
 
 export const VISEME_TIMING = {
   /** Ağız sesi bu kadar önden karşılar (ms): dudak sesten önce şekil alır. */
@@ -56,7 +68,7 @@ export const VISEME_TIMING = {
 
 /** Bir kelimenin harf sırasıyla vizemleri ve süre ağırlıkları. */
 function letters(text: string): { value: Viseme; weight: number }[] {
-  const chars = [...text.toLocaleLowerCase("tr")].filter((c) => /[a-zâçğıîöşûü]/.test(c));
+  const chars = [...text.toLocaleLowerCase("tr")].filter((c) => /[a-zâçğıîöşûüàáèéìíòóùú]/.test(c));
   return chars.map((c) => ({ value: LETTER[c] ?? "B", weight: VOWEL.test(c) ? VISEME_TIMING.vowel : 1 }));
 }
 

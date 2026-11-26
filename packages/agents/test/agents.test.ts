@@ -11,6 +11,8 @@ import {
   frameInspector,
   lessonCurator,
   LINE_STYLE_RULES,
+  NUMBERS_AND_NAMES,
+  numbersAndNames,
   models,
   planBlock,
   propPhysics,
@@ -135,6 +137,17 @@ describe("senaryo ajanları", () => {
     expect(b.system).toContain("Speakability in en");
     expect(b.system).not.toContain("Lessons from previous episodes");
     expect(b.prompt).toContain(`Draft script:\n${JSON.stringify(script, null, 2)}`);
+  });
+
+  it("İtalyanca anlatım: kendi konuşma hızı ve İtalyan sayı yazımı örnekleri", async () => {
+    const a = await capture((d) => screenwriter({ ...brief, lang: "it" }, story, d));
+    expect(a.system).toContain("Total narration ≈ 280 words (140 wpm");
+    expect(a.system).toContain("Italian conventions (1492, 1,5 milioni");
+    expect(a.system).not.toContain("Turkish: 1453");
+    const b = await capture((d) => scriptDoctor({ ...brief, lang: "it-IT" }, story, script, d));
+    expect(b.system).toContain("Enrico VIII");
+    expect(numbersAndNames("tr")).toBe(NUMBERS_AND_NAMES);
+    expect(numbersAndNames("de")).toBe(NUMBERS_AND_NAMES);
   });
 
   it("oyuncu seçimi kütüphane boşsa yeniden kullanım talimatı vermez", async () => {

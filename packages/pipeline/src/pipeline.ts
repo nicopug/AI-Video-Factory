@@ -88,8 +88,10 @@ import {
   sideAssetId,
   stripBackdrop,
   svgSize,
+  formatText,
   trText,
   usd,
+  type MessageLocale,
   VectorAssetMeta,
   type AssetCheck,
   type GateScores,
@@ -342,6 +344,11 @@ export interface PipelineDeps {
   workDir: string;
   agentDeps?: AgentDeps;
   log?: (message: string) => void;
+  /**
+   * `log`a giden satırların dili (CLI'de YS_LOCALE). Yoksa Türkçe; etkinlik kaydındaki `msg` her zaman Türkçedir (uyarı
+   * düzeyi ona bakar), Stüdyo kaydın `text` alanını seçili dilde gösterir.
+   */
+  locale?: MessageLocale;
   /** Aynı anda kaç görsel/klip üretilsin. */
   concurrency?: number;
   /** Kare denetimden geçmezse en fazla kaç kez yeniden çizilsin (varsayılan 1). */
@@ -399,7 +406,7 @@ export class EpisodePipeline {
   constructor(private readonly deps: PipelineDeps) {
     this.log = (text) => {
       const message = trText(text);
-      deps.log?.(message);
+      deps.log?.(deps.locale ? formatText(deps.locale, text) : message);
       this.pending.push({
         at: new Date().toISOString(),
         stage: this.currentStage,

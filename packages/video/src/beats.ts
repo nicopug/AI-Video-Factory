@@ -40,7 +40,8 @@ export const BEAT = {
   retract: 450,
 } as const;
 
-const syllablesOf = (text: string) => text.match(/[aeıioöuüâîûy]+/giu)?.length ?? 0;
+/** Hece sayısı: ünlü öbekleri. İtalyanca vurgulu ünlüler de sayılır ("perché" iki hece; eskiden é sayılmıyordu). */
+const syllablesOf = (text: string) => text.match(/[aeıioöuüâîûyàáèéìíòóùú]+/giu)?.length ?? 0;
 
 /** Kelime zamanlarından vurgular (zamana göre sıralı, aralarında en az BEAT.gap). */
 export function speechBeats(words: readonly WordTiming[]): Beat[] {

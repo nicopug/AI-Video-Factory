@@ -1,9 +1,11 @@
+import { it } from "./i18n-it";
+
 /**
- * Stüdyo arayüzü iki dillidir (Türkçe, İngilizce). Sözlük düz anahtarlarla tutulur; İngilizce sözlük
- * Türkçe'nin tüm anahtarlarını içermek zorundadır (tip denetimi). Değişkenler {ad} biçimindedir.
+ * Stüdyo arayüzü üç dillidir (Türkçe, İngilizce, İtalyanca). Sözlük düz anahtarlarla tutulur; İngilizce ve İtalyanca
+ * (i18n-it.ts) sözlükler Türkçe'nin tüm anahtarlarını içermek zorundadır (tip denetimi). Değişkenler {ad} biçimindedir.
  */
 
-export const LOCALES = ["tr", "en"] as const;
+export const LOCALES = ["tr", "en", "it"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const LOCALE_COOKIE = "ys-lang";
 
@@ -2036,7 +2038,7 @@ const en: Record<MessageKey, string> = {
   "rules.learn.visible": "Every decision leaves a visible trace: the Activity tab, quality gate results and the Lessons page.",
 };
 
-const DICTIONARIES: Record<Locale, Record<MessageKey, string>> = { tr, en };
+const DICTIONARIES: Record<Locale, Record<MessageKey, string>> = { tr, en, it };
 
 export type Translate = (key: MessageKey, vars?: Record<string, string | number>) => string;
 
@@ -2049,18 +2051,25 @@ export function translator(locale: Locale): Translate {
 }
 
 export function isLocale(v: string | undefined): v is Locale {
-  return v === "tr" || v === "en";
+  return (LOCALES as readonly (string | undefined)[]).includes(v);
 }
 
-/** Accept-Language başlığından tercih: Türkçe yoksa İngilizce. */
+/**
+ * Accept-Language başlığından tercih: listede geçen ilk Türkçe ya da İtalyanca (ağırlığı ne olursa olsun; tarayıcısı
+ * İngilizce olan Türk ya da İtalyan kullanıcı da kendi dilini görür, "it-IT" → it), yoksa İngilizce.
+ */
 export function localeFromHeader(header: string | null | undefined): Locale {
-  return /(^|,)\s*tr\b/i.test(header ?? "") ? "tr" : "en";
+  const langs = (header ?? "").split(",").map((part) => part.split(";")[0]!.trim().toLowerCase().split("-")[0]);
+  return langs.find((l): l is Locale => l !== "en" && isLocale(l)) ?? "en";
 }
+
+/** Sayı ve tarih biçimi için BCP-47 yerel ayarı. */
+export const NUMBER_LOCALES: Record<Locale, string> = { tr: "tr-TR", en: "en-US", it: "it-IT" };
 
 /** Yerelleştirilmiş biçimlendiriciler: para her dilde $ ile, süre ve sayı dile göre. */
 export function formatters(locale: Locale) {
   const t = translator(locale);
-  const numberLocale = locale === "tr" ? "tr-TR" : "en-US";
+  const numberLocale = NUMBER_LOCALES[locale];
   return {
     usd(n: number): string {
       if (n === 0) return "$0";

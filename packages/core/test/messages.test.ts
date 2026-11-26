@@ -1,15 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { errorText, formatText, isLocalizedError, isMsg, LocalizedError, MESSAGES, msg, trText, type MessageId } from "../src/messages/index.ts";
+import { errorText, formatText, isLocalizedError, isMessageLocale, isMsg, LocalizedError, MESSAGE_LOCALES, MESSAGES, msg, trText, type MessageId } from "../src/messages/index.ts";
 
 const vars = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
 describe("mesaj kataloğu", () => {
-  it("her anahtarın Türkçesi ve İngilizcesi var, değişkenleri aynı", () => {
-    for (const [key, { tr, en }] of Object.entries(MESSAGES)) {
+  it("her anahtarın Türkçesi, İngilizcesi ve İtalyancası var, değişkenleri aynı", () => {
+    for (const [key, { tr, en, it: itText }] of Object.entries(MESSAGES)) {
       expect(tr.trim(), key).not.toBe("");
       expect(en.trim(), key).not.toBe("");
+      expect(itText.trim(), key).not.toBe("");
       expect(vars(en), key).toEqual(vars(tr));
+      expect(vars(itText), key).toEqual(vars(tr));
     }
+  });
+
+  it("İtalyanca biçimlendirme ve dil denetimi", () => {
+    expect(formatText("it", msg("err.unknown"))).toBe("Errore sconosciuto");
+    expect(formatText("it", msg("err.episode.notFound", { id: "x" }))).toBe("Episodio non trovato: x");
+    expect(MESSAGE_LOCALES).toEqual(["tr", "en", "it"]);
+    expect(["tr", "en", "it"].every(isMessageLocale)).toBe(true);
+    for (const v of ["de", "", undefined, 3]) expect(isMessageLocale(v)).toBe(false);
   });
 
   it("biçimlendirme: dil, iç içe mesaj, eksik değişken, düz metin, bilinmeyen anahtar", () => {

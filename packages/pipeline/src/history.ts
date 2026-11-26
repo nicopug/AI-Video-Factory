@@ -4,6 +4,7 @@ import type { AssetStore } from "@ys/storage";
 import { geoArea } from "d3-geo";
 import { strFromU8, unzipSync } from "fflate";
 import type { Feature, MultiPolygon, Polygon, Position } from "geojson";
+import { inEpisodeLang } from "./lang-text.ts";
 import type { EpisodeState } from "./state.ts";
 
 /**
@@ -150,9 +151,9 @@ async function fetchHistory(deps: { store: AssetStore; fetch?: typeof fetch; log
   return polities;
 }
 
-/** CC BY 4.0 kaynak satırı (yayın paketi açıklaması), bölümün dilinde (Türkçe ya da İngilizce). */
+/** CC BY 4.0 kaynak satırı (yayın paketi açıklaması), bölümün dilinde (Türkçe, İtalyanca ya da İngilizce). */
 export function historyCredit(lang: string): string {
-  const head = lang === "tr" ? "Tarihî harita verisi" : "Historical map data";
+  const head = inEpisodeLang(lang, { tr: "Tarihî harita verisi", en: "Historical map data", it: "Dati cartografici storici" });
   return `${head}: Cliopatria (Seshat Global History Databank), CC BY 4.0 — ${HISTORY.source}`;
 }
 

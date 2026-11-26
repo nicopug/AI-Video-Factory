@@ -1,3 +1,4 @@
+import { searchKey } from "@ys/core/fold";
 import { sameSeries, seriesOf, summaryStatus, type EpisodeSummary, type RunStatus } from "@ys/pipeline/light";
 import type { CostEntry } from "@ys/media-gateway";
 
@@ -31,8 +32,8 @@ export function libraryQueue(e: EpisodeSummary): LibraryQueue | undefined {
 
 export function filterLibrary(episodes: EpisodeSummary[], filters: LibraryFilters): EpisodeSummary[] {
   // Sayfalama sonradan yapılır; KPI ve kuyruk sayıları bütün eşleşen kümeyi kapsar.
-  const term = filters.q?.toLocaleLowerCase("tr");
-  return episodes.filter(e => (!term || `${e.title ?? ""} ${e.input.topic}`.toLocaleLowerCase("tr").includes(term))
+  const term = filters.q && searchKey(filters.q);
+  return episodes.filter(e => (!term || searchKey(`${e.title ?? ""} ${e.input.topic}`).includes(term))
     && (filters.series === undefined || (filters.series === "-" ? !seriesOf(e) : sameSeries(seriesOf(e), filters.series)))
     && (!filters.status || summaryStatus(e).status === filters.status)
     && (!filters.style || episodeStyle(e) === filters.style)

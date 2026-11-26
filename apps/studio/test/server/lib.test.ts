@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { errorKey } from "../../src/lib/errors.ts";
-import { formatters, isLocale, localeFromHeader, translator, type MessageKey } from "../../src/lib/i18n.ts";
+import { formatters, isLocale, localeFromHeader, NUMBER_LOCALES, translator, type MessageKey } from "../../src/lib/i18n.ts";
+import { defaultEpisodeLang, EPISODE_LANGS, languageLabel } from "../../src/lib/languages.ts";
 import { statusLabel } from "../../src/lib/status.ts";
 import { VOICES } from "../../src/lib/voices.ts";
 
@@ -78,6 +79,32 @@ describe("i18n", () => {
     expect(localeFromHeader("ru,trk")).toBe("en");
     expect(localeFromHeader(null)).toBe("en");
     expect(localeFromHeader(undefined)).toBe("en");
+  });
+
+  it("İtalyanca: dil, Accept-Language, çeviri ve biçimlendirme", () => {
+    expect(isLocale("it")).toBe(true);
+    expect(localeFromHeader("it-IT,it;q=0.9,en;q=0.8")).toBe("it");
+    expect(localeFromHeader("en-US,it;q=0.5")).toBe("it");
+    expect(localeFromHeader("it,tr")).toBe("it");
+    expect(localeFromHeader("tr,it")).toBe("tr");
+    expect(localeFromHeader("ital")).toBe("en");
+    const t = translator("it");
+    expect(t("ago.sec", { n: 5 })).toBe("5 s fa");
+    expect(t("nav.episodes")).toBe("Episodi");
+    const f = formatters("it");
+    expect(f.number(1234567)).toBe("1.234.567");
+    expect(f.duration(125)).toBe("2 min 5 s");
+    expect(f.day("2026-11-26T12:00:00Z")).toBe("26/11/2026");
+    expect(NUMBER_LOCALES).toEqual({ tr: "tr-TR", en: "en-US", it: "it-IT" });
+  });
+
+  it("bölüm dilleri: İtalyanca listede, kendi adıyla; İtalyanca arayüzde varsayılan", () => {
+    expect(EPISODE_LANGS).toContain("it");
+    expect(languageLabel("it")).toBe("Italiano (it)");
+    expect(languageLabel("pt-BR")).toBe("Português (Brasil) (pt-BR)");
+    expect(defaultEpisodeLang("it")).toBe("it");
+    expect(defaultEpisodeLang("en")).toBe("tr");
+    expect(defaultEpisodeLang("tr")).toBe("tr");
   });
 
   it("para her dilde $ ile, kademeli hassasiyetle", () => {

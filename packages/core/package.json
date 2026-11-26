@@ -12,6 +12,7 @@
     "./intent": "./src/intent.ts",
     "./research": "./src/research.ts",
     "./texture": "./src/texture.ts",
+    "./fold": "./src/fold.ts",
     "./messages": "./src/messages/index.ts"
   },
   "dependencies": {

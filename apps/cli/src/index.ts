@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { parseArgs } from "node:util";
-import { BudgetTier, Capability, Quality, STYLE_PACKS, formatUsd, trText, usd } from "@ys/core";
+import { BudgetTier, Capability, LocalizedError, msg, Quality, STYLE_PACKS, errorText, formatUsd, usd } from "@ys/core";
 import { createDb, DbCostLedger } from "@ys/db";
 import {
   createProvidersFromEnv,
@@ -21,73 +21,11 @@ import { samplesCommand } from "./styles.ts";
 import { episodeCommand, positive, renderDemo } from "./episode.ts";
 import { surviveBrokenPipe } from "./pipes.ts";
 import { doctorCommand } from "./doctor.ts";
+import { HELP } from "./help.ts";
+import { cliLocale, say } from "./locale.ts";
 
 const LEDGER_FILE = ".data/ledger.jsonl";
 const WORK_DIR = ".data/episodes";
-
-const HELP = `AI Video Factory CLI
-
-Kullanım: pnpm ys <komut> [seçenekler]
-
-Komutlar:
-  providers                         Etkin ve atlanan sağlayıcıları listeler
-  doctor [--json] [--check-local]    Yerel araçları ve ayarları inceler; üretim yapmaz
-  plan   --cap <yetenek>            Para harcamadan router sıralamasını gösterir
-  image  --prompt "..." [--ref yol]...
-  video  --image yol --prompt "..." [--last yol] [--duration 5]
-  tts    --text "..." [--voice id] [--lang tr]
-  sfx    --prompt "..." [--duration 3]
-  music  --prompt "..." [--duration 60]
-  cost   [--episode id]             Maliyet defteri özeti
-  version                           Çalışan sürüm
-  styles                            Hazır stil paketleri
-  styles samples [paket...]         Yeni bölüm formunun stil önizlemeleri: bölümlerden alınır, eksikler çizilir
-                                    (Claude + kapı, paket başına ~$0.2–0.3; tamamlanmış paket atlanır)
-  library [--backfill]              Kütüphanedeki karakterler; --backfill eski bölümlerden kimlik yazar (ücretsiz)
-  bank [list]                       Karakter bankası (bölümlerde ve bankada çizilen onaylı karakterler)
-  bank add --name "..." --desc "..." --pack <paket> [--line ...] [--role "sunucu"] [--reference "..."]
-                                    Konudan bağımsız karakter çizer ve kapıdan geçirir (Claude, ~$0.15–0.35)
-  bank mascot <kimlik> --series "Seri" [--remove]   Serinin maskotu: serinin her bölümüne kendiliğinden girer
-
-  episode new --topic "..." [--lang tr] [--minutes 3] [--tier economy] [--budget 10]
-              [--clips 0.2] [--style "..."] [--voice id] [--vertical]
-  episode new --footage a.mp4 --footage b.jpg [--sec 30] [--topic "kısa bilgi"] [--overlay "yazı"]...
-              [--no-narration] [--no-transcribe] [--no-qa: kadraj denetimi kapalı] [--voice id] [--lang tr]
-                                    Kendi videonla resimlerinden dikey Short (15–180 sn): AI kurgu, anlatım,
-                                    konuşma dökümü (ElevenLabs Scribe), altyazı, ekran yazıları, müzik, efekt
-  episode new --youtube <adres> [--count 6] [--min 20] [--max 60] [--lang tr] [--no-transcribe]
-                                    YouTube videosunu indirir (yt-dlp), sahne sahne analiz eder; kesilecek yerler ve
-                                    Short adayları (episode run <id> ile çalışır; model: Stüdyo → Modeller, ACP de olur)
-  episode new --film --topic "brif" [--sec 30] [--vertical] [--color "#ff4f1f"]... [--asset logo.png]... [--narration]
-              [--voice id] [--lang tr] [--no-qa: kare denetimi kapalı]
-                                    Hareketli grafik filmi (10–180 sn): insan figürü ve çizim yok; kinetik yazı, veri,
-                                    diyagram, kart montajı, parçacık alanı, 3D nesne; vuruşa oturan müzik ve efekt
-                                    (yönetmen ajanı tek çağrı; anlatım yalnız --narration ile, TTS ücretli)
-  episode shorts <id> --candidates c1,c2 [--review: kurguyu Stüdyo'da düzenleyip onayla] [--no-music]
-                                    Analizin adaylarından dikey Short bölümleri (incelemesizse hemen üretilir)
-  episode run <id> [--until <aşama>] [--from <aşama>] [--only <aşama>]
-              aşamalar: style story script voice shots keyframes clips timeline render
-  episode show <id>
-  episode rewrite-script <id>       kaynaklarla yalnız senaryoyu yeniden yaz (Claude kullanımı)
-  episode approve <id> script|concept|preview
-  episode select <id> <varlık>=<sıra>      örn. c1=2 (konsept adayı seç)
-  episode preview <id>              seçilen referanslarla deneme kareleri
-  episode audit <id>                mevcut videoyu ücretsiz denetle (yeniden render yok)
-    episode audit-voice <id>          mevcut konuşma kayıtlarını müzikten bağımsız denetle
-  episode compare-style <id>        mevcut videoyu kaydedilmiş referansla karşılaştır
-              new için: [--motion animated|mixed|still|vector] [--manual: onaylarda dur] [--no-qa: kare kontrolü kapalı] [--no-realism: gerçeklik denetimi kapalı] [--side-views: yürüyen karakterlere yan görünüş] [--no-reverse-views: odalara ters açı çizilmez] [--no-set-dressing: odalara set eşyası konmaz] [--no-captions: altyazı videoya gömülmez, yalnız .srt] [--line outline|flat|sketch|ink]
-              [--series "Seri adı"] [--style-pack auto|custom|<paket>]  (paketler: pnpm ys styles)
-              [--presenter <banka kimliği>] [--with <kimlik,kimlik>]  bankadan sunucu/karakter (vektör; bölüm onların stiline geçer)
-  render-demo                       API'siz yerel Remotion testi (FFmpeg görselleri)
-  lessons [--curate]                Orkestratörün ders defteri; --curate benzer kuralları birleştirir (Claude çağırır, ~$0.01)
-
-Ortak seçenekler:
-  --tier ultra|economy|standard|premium   (varsayılan: economy)
-  --quality draft|standard|hero           (varsayılan: standard)
-  --aspect 16:9|9:16|1:1
-  --episode <id>  --budget <usd>  --no-cache  --no-local
-  --provider <id>                         Sadece bu sağlayıcıyı kullan
-`;
 
 const MIME: Record<string, string> = {
   ".png": "image/png",
@@ -101,7 +39,7 @@ const MIME: Record<string, string> = {
 
 async function loadRef(path: string, role: RefInput["role"]): Promise<RefInput> {
   const mimeType = MIME[extname(path).toLowerCase()];
-  if (!mimeType) throw new Error(`Desteklenmeyen dosya türü: ${path}`);
+  if (!mimeType) throw new LocalizedError(msg("cli.err.fileType", { path }));
   return { role, bytes: new Uint8Array(await readFile(path)), mimeType };
 }
 
@@ -193,7 +131,7 @@ async function main(): Promise<void> {
 
   const command = values.version ? "version" : positionals[0];
   if (!command || values.help) {
-    console.log(HELP);
+    console.log(HELP[cliLocale()]);
     return;
   }
 
@@ -213,9 +151,9 @@ async function main(): Promise<void> {
 
   if (command === "library") {
     const store = createStoreFromEnv(process.env);
-    if (values.backfill) console.log(`${await backfillLibraryIdentities(store)} karaktere kimlik yazıldı`);
+    if (values.backfill) console.log(say(msg("cli.library.backfill", { n: await backfillLibraryIdentities(store) })));
     for (const c of await listLibraryCharacters(store)) {
-      console.log(`${c.id.slice(0, 8)}  ${c.name.padEnd(28)} ${(c.pack ?? "özel").padEnd(18)} ${c.lineStyle.padEnd(8)} ${c.episodes.length} bölüm`);
+      console.log(`${c.id.slice(0, 8)}  ${c.name.padEnd(28)} ${(c.pack ?? say(msg("cli.library.custom"))).padEnd(18)} ${c.lineStyle.padEnd(8)} ${say(msg("cli.library.episodes", { n: c.episodes.length }))}`);
     }
     return;
   }
@@ -224,29 +162,29 @@ async function main(): Promise<void> {
     const store = createStoreFromEnv(process.env);
     const log = (m: string) => console.error(m);
     const gateway = new MediaGateway({ providers, store, ledger, log: (m) => log(`  · ${m}`) });
-    const pipeline = new EpisodePipeline({ gateway, store, ledger, workDir: WORK_DIR, log, agentDeps: { log } });
+    const pipeline = new EpisodePipeline({ gateway, store, ledger, workDir: WORK_DIR, log, locale: cliLocale(), agentDeps: { log } });
     return samplesCommand({ pipeline, print: (l) => console.log(l) }, positionals.slice(2));
   }
 
   if (command === "styles") {
-    for (const p of STYLE_PACKS) console.log(`${p.id.padEnd(18)} ${p.name.tr} · ${p.lineStyle} · ${p.suits}`);
+    for (const p of STYLE_PACKS) console.log(`${p.id.padEnd(18)} ${p.name[cliLocale()]} · ${p.lineStyle} · ${p.suits}`);
     return;
   }
 
   if (command === "providers") {
-    console.log("Etkin sağlayıcılar:");
+    console.log(say(msg("cli.providers.enabled")));
     for (const p of providers) {
-      const price = p.price.unit === "free" ? "ücretsiz" : `$${p.price.usd} ${p.price.unit}`;
+      const price = p.price.unit === "free" ? say(msg("cli.providers.free")) : `$${p.price.usd} ${p.price.unit}`;
       console.log(`  ${p.id.padEnd(28)} q=${p.qualityPrior.toFixed(2)}  ${price.padEnd(26)} ${p.capabilities.join(", ")}`);
     }
-    console.log("\nAtlananlar:");
-    for (const s of skipped) console.log(`  ${trText(s)}`);
+    console.log(say(msg("cli.providers.skipped")));
+    for (const s of skipped) console.log(`  ${say(s)}`);
     return;
   }
 
   if (command === "cost") {
     if (!(ledger instanceof JsonlLedger)) {
-      console.log(values.episode ? formatUsd(await ledger.spent(values.episode)) : "--episode gerekli (LEDGER=db)");
+      console.log(values.episode ? formatUsd(await ledger.spent(values.episode)) : say(msg("cli.err.ledgerEpisode")));
       return;
     }
     const entries = (await ledger.all()).filter((e) => !values.episode || e.episodeId === values.episode);
@@ -261,9 +199,9 @@ async function main(): Promise<void> {
     let total = 0;
     for (const [id, r] of byProvider) {
       total += r.micros;
-      console.log(`  ${id.padEnd(28)} ${String(r.n).padStart(4)} çağrı  ${String(r.hits).padStart(4)} önbellek  ${formatUsd(r.micros)}`);
+      console.log(`  ${id.padEnd(28)} ${say(msg("cli.cost.row", { calls: String(r.n).padStart(4), hits: String(r.hits).padStart(4), usd: formatUsd(r.micros) }))}`);
     }
-    console.log(`  ${"TOPLAM".padEnd(28)} ${formatUsd(total)}`);
+    console.log(`  ${say(msg("cli.cost.total")).padEnd(28)} ${formatUsd(total)}`);
     return;
   }
 
@@ -286,7 +224,7 @@ async function main(): Promise<void> {
             requestHash: `lessons:${target}`,
             durationMs: res.durationMs,
           });
-          console.error(`${target}: ${before} → ${res.data.rules.length} kural`);
+          console.error(say(msg("cli.lessons.curated", { target, before, after: res.data.rules.length })));
         },
       });
       await saveLessons(store, book);
@@ -304,7 +242,7 @@ async function main(): Promise<void> {
     const store = createStoreFromEnv(process.env);
     const log = (m: string) => console.error(m);
     const gateway = new MediaGateway({ providers, store, ledger, log: (m) => log(`  · ${m}`) });
-    const pipeline = new EpisodePipeline({ gateway, store, ledger, workDir: WORK_DIR, log, agentDeps: { log } });
+    const pipeline = new EpisodePipeline({ gateway, store, ledger, workDir: WORK_DIR, log, locale: cliLocale(), agentDeps: { log } });
     return bankCommand({ pipeline, store, print: (l) => console.log(l) }, positionals[1], positionals[2], values);
   }
 
@@ -312,7 +250,7 @@ async function main(): Promise<void> {
     const store = createStoreFromEnv(process.env);
     const log = (m: string) => console.error(m);
     const gateway = new MediaGateway({ providers, store, ledger, log: (m) => log(`  · ${m}`) });
-    const pipeline = new EpisodePipeline({ gateway, store, ledger, workDir: WORK_DIR, log, agentDeps: { log } });
+    const pipeline = new EpisodePipeline({ gateway, store, ledger, workDir: WORK_DIR, log, locale: cliLocale(), agentDeps: { log } });
     if (command === "render-demo") return renderDemo(pipeline, store);
     return episodeCommand(pipeline, positionals[1], positionals[2], {
       ...values,
@@ -356,14 +294,14 @@ async function main(): Promise<void> {
       break;
     }
     case "video": {
-      if (!values.image) throw new Error("--image gerekli");
+      if (!values.image) throw new LocalizedError(msg("cli.err.image"));
       const refs = [await loadRef(values.image, "first_frame")];
       if (values.last) refs.push(await loadRef(values.last, "last_frame"));
       req = { ...base, capability: values.last ? "first_last_frame" : "i2v", refs };
       break;
     }
     case "tts":
-      if (!values.text) throw new Error("--text gerekli");
+      if (!values.text) throw new LocalizedError(msg("cli.err.text"));
       req = { ...base, capability: "tts", text: values.text, voiceId: values.voice, language: values.lang };
       break;
     case "sfx":
@@ -373,7 +311,7 @@ async function main(): Promise<void> {
       req = { ...base, capability: "music" };
       break;
     default:
-      throw new Error(`Bilinmeyen komut: ${command}\n\n${HELP}`);
+      throw new LocalizedError(msg("cli.err.unknownCommand", { command, help: HELP[cliLocale()] }));
   }
 
   const gateway = new MediaGateway({
@@ -395,13 +333,13 @@ async function main(): Promise<void> {
   };
 
   // Tavan bölüm defterine göre uygulanır: bölümsüz --budget sessizce yok sayılıyordu.
-  if (values.budget && !values.episode && command !== "plan") throw new Error("--budget için --episode <id> de gerekli");
+  if (values.budget && !values.episode && command !== "plan") throw new LocalizedError(msg("cli.err.budgetEpisode"));
 
   if (command === "plan") {
     const ranked = gateway.plan(req, run.policy);
-    if (ranked.length === 0) console.log("Uygun sağlayıcı yok.");
+    if (ranked.length === 0) console.log(say(msg("cli.plan.none")));
     ranked.forEach((r, i) =>
-      console.log(`${i + 1}. ${r.adapter.id.padEnd(28)} ~${formatUsd(r.estimateMicros).padEnd(10)} skor=${r.score.toFixed(2)}`),
+      console.log(say(msg("cli.plan.row", { n: i + 1, id: r.adapter.id.padEnd(28), usd: formatUsd(r.estimateMicros).padEnd(10), score: r.score.toFixed(2) }))),
     );
     return;
   }
@@ -436,6 +374,7 @@ surviveBrokenPipe(process.stdout, process.stderr);
 main()
   .then(() => exit(Number(process.exitCode ?? 0)))
   .catch(async (e: unknown) => {
-    console.error(e instanceof Error ? e.message : e);
+    // Çevrilebilir hata CLI dilinde (YS_LOCALE), düz hata olduğu gibi.
+    console.error(e instanceof Error ? say(errorText(e)) : e);
     await exit(1);
   });

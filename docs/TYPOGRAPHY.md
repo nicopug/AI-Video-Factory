@@ -1,6 +1,6 @@
 # Episode typography
 
-New Turkish and English timelines select a deterministic heading/body pair from the episode's existing style identity. The system uses project-owned selection, readiness and glyph-inspection code. Font files are pinned Fontsource dependencies, staged into the render's local public directory; rendering does not query a font service or rely on an installed desktop font.
+New Turkish, English and Italian timelines select a deterministic heading/body pair from the episode's existing style identity. The system uses project-owned selection, readiness and glyph-inspection code. Font files are pinned Fontsource dependencies, staged into the render's local public directory; rendering does not query a font service or rely on an installed desktop font.
 
 | Pair | Heading (700) | Body and captions (600) | Typical styles |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Heading/number layers, other vector text layers, episode captions and thumbnail 
 
 ## Compatibility and Studio
 
-`Timeline.typography` is optional. Timelines without it retain their original font-family stacks and style-craft weights. Languages outside Turkish and English keep the existing behavior. A rebuilt timeline gets the new selection; rendering a saved old timeline does not silently migrate it. Shorts derived from a selected timeline inherit its pair.
+`Timeline.typography` is optional. Timelines without it retain their original font-family stacks and style-craft weights. Languages outside Turkish, English and Italian keep the existing behavior; the staged fonts are checked for the Turkish and Italian letters (`FONT_SAMPLE`). A rebuilt timeline gets the new selection; rendering a saved old timeline does not silently migrate it. Shorts derived from a selected timeline inherit its pair.
 
 The successful main render records its selected pair in `state.render.typography`. Studio's episode facts display the effective heading/body families only when the rendered export used the new system.
 

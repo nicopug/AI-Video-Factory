@@ -9,7 +9,7 @@ import { Kinetic } from "./Kinetic.tsx";
 import { CAMERA_MAX, cameraAt, colorsOf, enterFrames, expoOut, FILM, safeBox, shakeAt } from "./timing.ts";
 
 /** "Temsili veri" rozetinin dile göre metni (brifte olmayan sayılar). */
-export const ILLUSTRATIVE: Record<string, string> = { tr: "Temsili veri", en: "Illustrative data" };
+export const ILLUSTRATIVE: Record<string, string> = { tr: "Temsili veri", en: "Illustrative data", it: "Dati illustrativi" };
 
 /**
  * Hareketli grafik filminin bir sahnesi: zemin rengi, kamera (ölçek + kayma + başlık inişlerinin sarsıntısı), dilin

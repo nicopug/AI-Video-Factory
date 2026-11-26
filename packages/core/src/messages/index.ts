@@ -1,6 +1,7 @@
 /**
  * Sunucu tarafında üretilip arayüzde gösterilen metinler (etkinlik kaydı, hata, tahmin dayanağı…) anahtar + parametreyle
- * taşınır; Stüdyo seçili dilde biçimlendirir. Her anahtarın Türkçe ve İngilizcesi zorunludur. Değişkenler {ad} biçimindedir;
+ * taşınır; Stüdyo seçili dilde, CLI YS_LOCALE dilinde biçimlendirir. Her anahtarın Türkçe, İngilizce ve İtalyancası
+ * zorunludur. Değişkenler {ad} biçimindedir;
  * parametre başka bir mesaj olabilir (ör. hata nedeni), o da aynı dilde biçimlenir. Katalog saf veridir: Stüdyo istemci
  * bileşenleri de doğrudan import edebilir.
  */
@@ -10,9 +11,15 @@ import { GATEWAY_MESSAGES } from "./gateway.ts";
 import { PIPELINE_MESSAGES } from "./pipeline.ts";
 import { STUDIO_MESSAGES } from "./studio.ts";
 import { DOCTOR_MESSAGES } from "./doctor.ts";
+import { CLI_MESSAGES } from "./cli.ts";
 
-export type MessageLocale = "tr" | "en";
-export type MessageTexts = Readonly<Record<string, { readonly tr: string; readonly en: string }>>;
+/** Arayüz ve günlük dilleri; katalogdaki her girdi hepsini taşır. */
+export const MESSAGE_LOCALES = ["tr", "en", "it"] as const;
+export type MessageLocale = (typeof MESSAGE_LOCALES)[number];
+export type MessageTexts = Readonly<Record<string, { readonly tr: string; readonly en: string; readonly it: string }>>;
+
+/** Desteklenen bir arayüz dili mi (ör. YS_LOCALE, çerez). */
+export const isMessageLocale = (v: unknown): v is MessageLocale => typeof v === "string" && (MESSAGE_LOCALES as readonly string[]).includes(v);
 
 export const MESSAGES = {
   ...CORE_MESSAGES,
@@ -21,6 +28,7 @@ export const MESSAGES = {
   ...GATEWAY_MESSAGES,
   ...STUDIO_MESSAGES,
   ...DOCTOR_MESSAGES,
+  ...CLI_MESSAGES,
 } as const satisfies MessageTexts;
 
 export type MessageId = keyof typeof MESSAGES;

@@ -1,6 +1,6 @@
 # AI Video Factory
 
-**English** · [Türkçe](README-TR.md)
+**English** · [Türkçe](README-TR.md) · [Italiano](README-IT.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/ersinkoc/AI-Video-Factory)](https://github.com/ersinkoc/AI-Video-Factory/releases)
 
@@ -14,7 +14,7 @@ Turn a topic into a narrated, animated YouTube video. Claude agents write the st
 
 - **Four visual modes:** rigged vector animation, moving stills, a mix of stills and AI clips, or fully generated clips.
 - **64 style packs:** consistent palettes, drawing rules and textures, with reusable characters, presenters and series settings.
-- **Narrated videos in multiple languages:** synchronized captions, lip sync, music and sound effects. The Studio supports English and Turkish.
+- **Narrated videos in multiple languages:** synchronized captions, lip sync, music and sound effects. The Studio supports English, Turkish and Italian, and Italian narration reads numbers, regnal and century numerals, dates and foreign terms the Italian way.
 - **A publishing package:** video, `.srt` subtitles, title, description, chapters, tags, thumbnail and a vertical Short from horizontal episodes.
 - **Shorts from your own footage:** upload videos and photos, pick a length (15–180 s), and AI edits a 9:16 Short with narration or the original speech, captions, on-screen texts, music and sound effects.
 - **Motion-graphics films:** from a brief, brand colours and a logo, a film of kinetic type, charts, diagrams, card montages, particle fields and 3D objects cut on the beat to a synthesized score; no people, no drawings, narration optional, 16:9 or 9:16.
@@ -77,7 +77,7 @@ A narrated, illustrated video on any subject, 16:9 or 9:16.
   - **Line style:** bold outline, flat with no outline, hand-drawn or ink. Vector mode only.
   - **Characters from the character bank:** a presenter and up to five cast members. Vector mode only.
 - **Language and voice:**
-  - **Language:** Turkish, English, Spanish, Brazilian Portuguese, German, French, Arabic, Hindi, Japanese or Indonesian.
+  - **Language:** Turkish, English, Italian, Spanish, Brazilian Portuguese, German, French, Arabic, Hindi, Japanese or Indonesian.
   - **Narrator voice.**
 - **Length:** 1–20 minutes in the form, 3 by default.
 - **Cost:**
@@ -138,7 +138,7 @@ pnpm ys episode new --topic "Ottoman coffeehouse bans" --lang en --minutes 3 --m
 | `--clips` | The share of AI clips, 0–1. |
 | `--tier` | Default `economy`. |
 | `--budget` | Default 10. |
-| `--lang` | Default `tr`. |
+| `--lang` | Default `tr`; `it` for Italian narration. |
 | `--minutes` | Default 3. |
 | `--voice` | The narrator voice. |
 | `--style` | The style hint. |
@@ -152,7 +152,7 @@ pnpm ys episode new --topic "Ottoman coffeehouse bans" --lang en --minutes 3 --m
 | `--side-views` | Turn on side views while walking. |
 | `--manual` | Stop at every approval. |
 
-Without `--manual` the CLI approves the script and concept by itself. The render still waits while any scene is below the frame-check bar.
+The CLI writes Turkish by default; set `YS_LOCALE=en` or `YS_LOCALE=it` for English or Italian help, logs and errors. Without `--manual` the CLI approves the script and concept by itself. The render still waits while any scene is below the frame-check bar.
 
 ### Short from your footage
 

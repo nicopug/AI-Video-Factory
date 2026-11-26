@@ -3,9 +3,9 @@
 import { Film } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { defaultEpisodeLang, EPISODE_LANGS, languageLabel } from "../lib/languages";
 import { useI18n } from "./locale-provider";
 
-const LANGS = ["tr", "en", "es", "pt-BR", "de", "fr", "ar", "hi", "ja", "id"];
 
 /**
  * YouTube'dan Short (22 Kas): adres, rapor dili, aday sayısı, Short süresi, konuşma tanıma ve Short'ların sesleri; hak
@@ -13,7 +13,7 @@ const LANGS = ["tr", "en", "es", "pt-BR", "de", "fr", "ar", "hi", "ja", "id"];
  */
 export function YoutubeForm() {
   const router = useRouter();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
 
@@ -81,9 +81,9 @@ export function YoutubeForm() {
             </div>
             <div>
               <label className="label" htmlFor="lang">{t("youtube.lang")}</label>
-              <select id="lang" name="lang" className="field" defaultValue="tr">
-                {LANGS.map((l) => (
-                  <option key={l} value={l}>{l}</option>
+              <select id="lang" name="lang" className="field" defaultValue={defaultEpisodeLang(locale)}>
+                {EPISODE_LANGS.map((l) => (
+                  <option key={l} value={l}>{languageLabel(l)}</option>
                 ))}
               </select>
             </div>

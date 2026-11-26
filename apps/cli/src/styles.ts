@@ -1,4 +1,5 @@
-import { STYLE_PACKS } from "@ys/core";
+import { msg, STYLE_PACKS } from "@ys/core";
+import { say } from "./locale.ts";
 import type { EpisodePipeline } from "@ys/pipeline";
 
 export interface SamplesDeps {
@@ -14,7 +15,9 @@ export async function samplesCommand(deps: SamplesDeps, packs: string[]): Promis
   const samples = await deps.pipeline.drawStyleSamples(packs);
   for (const p of STYLE_PACKS) {
     const s = samples[p.id];
-    const parts = s ? [s.character ? "karakter" : "-", s.background ? "mekân" : "-", s.source === "drawn" ? "çizildi" : "bölümlerden"] : ["örnek yok"];
+    const parts = s
+      ? [s.character ? say(msg("cli.samples.character")) : "-", s.background ? say(msg("cli.samples.background")) : "-", say(msg(s.source === "drawn" ? "cli.samples.drawn" : "cli.samples.episodes"))]
+      : [say(msg("cli.samples.none"))];
     deps.print(`${p.id.padEnd(18)} ${parts.join("  ")}`);
   }
 }

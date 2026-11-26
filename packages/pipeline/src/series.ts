@@ -1,4 +1,5 @@
 import type { LineStyle } from "@ys/core";
+import { foldCase } from "@ys/core/fold";
 import type { EpisodeState, MotionMode } from "./state.ts";
 
 /**
@@ -9,9 +10,9 @@ export const SERIES_MAX = 80;
 
 export const seriesOf = (s: Pick<EpisodeState, "input">): string | undefined => s.input.series?.trim() || undefined;
 
-/** Seri adı karşılaştırması: büyük/küçük harf ve fazladan boşluk farkı ayrı seri yapmaz. */
+/** Seri adı karşılaştırması: büyük/küçük harf (fold.ts; "Storia d'Italia" ↔ "storia d'italia") ve fazladan boşluk farkı ayrı seri yapmaz. */
 export const sameSeries = (a: string | undefined, b: string | undefined) =>
-  Boolean(a && b && a.trim().replace(/\s+/g, " ").toLocaleLowerCase("tr") === b.trim().replace(/\s+/g, " ").toLocaleLowerCase("tr"));
+  Boolean(a && b && foldCase(a.trim().replace(/\s+/g, " ")) === foldCase(b.trim().replace(/\s+/g, " ")));
 
 export function cleanSeries(name: string | undefined): string | undefined {
   return name?.trim().replace(/\s+/g, " ").slice(0, SERIES_MAX) || undefined;

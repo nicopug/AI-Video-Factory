@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { UserRound } from "lucide-react";
 import type { LibraryCharacter } from "@ys/pipeline/light";
+import { searchKey } from "@ys/core/fold";
 import { stylePackOf } from "@ys/core/styles";
 import type { MessageKey } from "../lib/i18n";
 import { useI18n } from "./locale-provider";
@@ -10,7 +11,7 @@ import { useI18n } from "./locale-provider";
 const PAGE_SIZE = 12;
 const CAST_LIMIT = 5;
 const imageUrl = (key: string) => `/api/assets/${key.split("/").map(encodeURIComponent).join("/")}`;
-const searchable = (value: string) => value.toLocaleLowerCase("tr").normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i");
+const searchable = searchKey;
 
 function CharacterImage({ character }: { character: LibraryCharacter }) {
   const { t } = useI18n();

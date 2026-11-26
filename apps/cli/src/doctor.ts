@@ -5,7 +5,8 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { fontAsset, formatText, msg, trText, TYPOGRAPHY_PAIRS, type Msg } from "@ys/core";
+import { fontAsset, formatText, msg, TYPOGRAPHY_PAIRS, type Msg } from "@ys/core";
+import { say } from "./locale.ts";
 
 const run = promisify(execFile);
 const videoRequire = createRequire(new URL("../../../packages/video/package.json", import.meta.url));
@@ -85,8 +86,8 @@ export async function doctorCommand(options: DoctorOptions): Promise<number> {
   const report = await inspectEnvironment(options);
   if (options.json) console.log(JSON.stringify({ ...report, checks: report.checks.map(c => ({ ...c, detail: formatText("en", c.detail) })) }, null, 2));
   else {
-    console.log(trText(msg("doctor.heading")));
-    for (const c of report.checks) console.log(`[${c.status}] ${c.id}: ${trText(c.detail)}`);
+    console.log(say(msg("doctor.heading")));
+    for (const c of report.checks) console.log(`[${c.status}] ${c.id}: ${say(c.detail)}`);
   }
   return report.ok ? 0 : 1;
 }

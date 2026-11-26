@@ -1,6 +1,6 @@
 # AI Video Factory
 
-[English](README.md) · **Türkçe**
+[English](README.md) · **Türkçe** · [Italiano](README-IT.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/ersinkoc/AI-Video-Factory)](https://github.com/ersinkoc/AI-Video-Factory/releases)
 
@@ -14,7 +14,7 @@ Bir konudan seslendirilmiş, animasyonlu YouTube videosu üretin. Claude ajanlar
 
 - **Dört görsel mod:** iskeletli vektör animasyon, hareketli sabit görseller, görsel ve AI klip karışımı veya tamamen üretilmiş klipler.
 - **64 stil paketi:** tutarlı palet, çizim kuralları ve dokular; yeniden kullanılabilen karakterler, sunucular ve seri ayarları.
-- **Birden fazla dilde seslendirilmiş video:** eşzamanlı altyazı, dudak hareketi, müzik ve ses efektleri. Stüdyo Türkçe ve İngilizce kullanılabilir.
+- **Birden fazla dilde seslendirilmiş video:** eşzamanlı altyazı, dudak hareketi, müzik ve ses efektleri. Stüdyo Türkçe, İngilizce ve İtalyanca kullanılabilir; İtalyanca anlatımda sayılar, hükümdar ve yüzyıl numaraları, tarihler ve yabancı terimler İtalyanca okunur.
 - **Yayın paketi:** video, `.srt` altyazı, başlık, açıklama, bölümler, etiketler, kapak görseli ve yatay bölümlerden dikey Short.
 - **Kendi görüntünüzden Short:** video ve fotoğraflarınızı yükleyin, süreyi seçin (15–180 sn); AI anlatımla ya da orijinal konuşmayla, altyazı, ekran yazıları, müzik ve efektle 9:16 bir Short kurgular.
 - **Hareketli grafik filmi:** bir brif, marka renkleri ve logodan, sentezlenen müziğin vuruşuna kesilen kinetik yazı, grafik, diyagram, kart montajı, parçacık alanı ve 3D nesneden bir film; insan ve çizim yok, anlatım isteğe bağlı, 16:9 ya da 9:16.
@@ -77,7 +77,7 @@ Herhangi bir konuda seslendirilmiş, görselli bir video; 16:9 ya da 9:16.
   - **Çizgi stili:** kalın kontur, konturksuz düz, el çizimi ya da mürekkep. Yalnız vektör modda.
   - **Karakter bankasından karakterler:** bir sunucu ve en çok beş oyuncu. Yalnız vektör modda.
 - **Dil ve ses:**
-  - **Dil:** Türkçe, İngilizce, İspanyolca, Brezilya Portekizcesi, Almanca, Fransızca, Arapça, Hintçe, Japonca ya da Endonezce.
+  - **Dil:** Türkçe, İngilizce, İtalyanca, İspanyolca, Brezilya Portekizcesi, Almanca, Fransızca, Arapça, Hintçe, Japonca ya da Endonezce.
   - **Anlatıcı sesi.**
 - **Süre:** formda 1–20 dakika, varsayılan 3.
 - **Maliyet:**
@@ -138,7 +138,7 @@ pnpm ys episode new --topic "Osmanlı'da kahvehane yasakları" --lang tr --minut
 | `--clips` | AI klip oranı, 0–1. |
 | `--tier` | Varsayılan `economy`. |
 | `--budget` | Varsayılan 10. |
-| `--lang` | Varsayılan `tr`. |
+| `--lang` | Varsayılan `tr`; İtalyanca anlatım için `it`. |
 | `--minutes` | Varsayılan 3. |
 | `--voice` | Anlatıcı sesi. |
 | `--style` | Stil ipucu. |
@@ -152,7 +152,7 @@ pnpm ys episode new --topic "Osmanlı'da kahvehane yasakları" --lang tr --minut
 | `--side-views` | Yürürken yandan görünümü açar. |
 | `--manual` | Her onayda durur. |
 
-`--manual` olmadan CLI senaryoyu ve konsepti kendisi onaylar. Ancak barajın altında sahne kaldıkça render yine bekler.
+CLI varsayılan olarak Türkçe yazar; İngilizce ya da İtalyanca yardım, günlük ve hata için `YS_LOCALE=en` veya `YS_LOCALE=it` verin. `--manual` olmadan CLI senaryoyu ve konsepti kendisi onaylar. Ancak barajın altında sahne kaldıkça render yine bekler.
 
 ### Kendi görüntünden Short
 

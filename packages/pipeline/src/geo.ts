@@ -8,6 +8,7 @@ import type { Feature, FeatureCollection, Geometry, MultiPolygon, Polygon } from
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import { polityAt, polityFeature, politiesIn, type Polity } from "./history.ts";
+import { inEpisodeLang } from "./lang-text.ts";
 
 /**
  * Gerçek dünya varlıkları: harita Natural Earth 1:50m sınırlarından (world-atlas, ISC; tarihî haritada o yılın sınırları
@@ -17,6 +18,7 @@ import { polityAt, polityFeature, politiesIn, type Polity } from "./history.ts";
 const require = createRequire(import.meta.url);
 countries.registerLocale(require("i18n-iso-countries/langs/tr.json"));
 countries.registerLocale(require("i18n-iso-countries/langs/en.json"));
+countries.registerLocale(require("i18n-iso-countries/langs/it.json"));
 
 const W = 1920;
 const H = 1080;
@@ -73,9 +75,9 @@ function numericOf(code: string): string | undefined {
 const upper = (text: string, lang: string) => text.toLocaleUpperCase(lang);
 
 function countryName(code: string, lang: string): string {
-  // Kod numericOf ile bulunduysa kütüphanede tr/en adı da var; "?? code" yalnız savunma.
+  // Kod numericOf ile bulunduysa kütüphanede tr/en/it adı da var; "?? code" yalnız savunma.
   /* v8 ignore next */
-  return countries.getName(code.trim().toUpperCase(), lang === "tr" ? "tr" : "en", { select: "official" }) ?? code;
+  return countries.getName(code.trim().toUpperCase(), inEpisodeLang(lang, { tr: "tr", en: "en", it: "it" }), { select: "official" }) ?? code;
 }
 
 /** Çok parçalı ülkede (Fransa + Guyana gibi) etiketi en büyük kara parçasının ortasına koyar. */

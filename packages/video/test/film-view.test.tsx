@@ -74,6 +74,7 @@ describe("film sahnesi çerçevesi", () => {
   it("temsili veri rozeti dilde; bilinmeyen dilde İngilizce", () => {
     expect(draw(bars({ illustrative: true }), 100, { lang: "tr" }).querySelector("[data-badge]")!.textContent).toBe(ILLUSTRATIVE.tr);
     expect(draw(bars({ illustrative: true }), 100, { lang: "ja" }).querySelector("[data-badge]")!.textContent).toBe(ILLUSTRATIVE.en);
+    expect(draw(bars({ illustrative: true }), 100, { lang: "it-IT" }).querySelector("[data-badge]")!.textContent).toBe("Dati illustrativi");
     expect(draw(bars(), 100).querySelector("[data-badge]")).toBeNull();
   });
 
@@ -147,6 +148,7 @@ describe("kinetik yazı", () => {
     // Büyüklük kelimesi her yerde bağlıdır (iki küçültme kuralıyla), başka kelime yalnız hapın içinde (any).
     expect(bindNumbers("1,2 milyon kitap, 3 BILLION, 4 Bin")).toBe(`1,2${NBSP}milyon kitap, 3${NBSP}BILLION, 4${NBSP}Bin`);
     expect(bindNumbers("%38 daha fazla")).toBe("%38 daha fazla");
+    expect(bindNumbers("1,2 milioni di libri, 3 MILIARDI")).toBe(`1,2${NBSP}milioni di libri, 3${NBSP}MILIARDI`);
     expect(bindNumbers("%38 daha fazla", true)).toBe(`%38${NBSP}daha fazla`);
     expect(bindNumbers("Yıl 2026 bitti 3 - son", true)).toBe(`Yıl 2026${NBSP}bitti 3 - son`);
     expect(bindLine("Kurye 48 saat. 100,000 notes", "48 saat")).toBe(`Kurye 48${NBSP}saat. 100,000 notes`);

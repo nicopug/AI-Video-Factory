@@ -97,7 +97,7 @@ const PACKAGE = { usd: 0.03, sec: 25 };
 /** Aynı anda kaç görsel/klip üretiliyor (pipeline concurrency). */
 const PARALLEL = 3;
 const CHARS_PER_WORD = 6.5;
-const WPM_DEFAULT: Record<string, number> = { tr: 115, de: 125, fi: 110, en: 150, es: 155, pt: 150, fr: 150 };
+const WPM_DEFAULT: Record<string, number> = { tr: 115, it: 140, de: 125, fi: 110, en: 150, es: 155, pt: 150, fr: 150 };
 
 export interface EstimateRow {
   stage: Stage;

@@ -4,9 +4,9 @@ import { Clapperboard, Trash2, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { VOICES } from "../lib/voices";
+import { defaultEpisodeLang, EPISODE_LANGS, languageLabel } from "../lib/languages";
 import { useI18n } from "./locale-provider";
 
-const LANGS = ["tr", "en", "es", "pt-BR", "de", "fr", "ar", "hi", "ja", "id"];
 /** Sunucunun kabul ettiği uzantılar (api/footage, @ys/pipeline FOOTAGE_TYPES). */
 export const FOOTAGE_ACCEPT = ".mp4,.mov,.webm,.mkv,.m4v,.jpg,.jpeg,.png,.webp";
 
@@ -39,7 +39,7 @@ export async function uploadFile(file: File): Promise<{ key: string } | { error:
  */
 export function FootageForm() {
   const router = useRouter();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [items, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
@@ -151,9 +151,9 @@ export function FootageForm() {
             </div>
             <div>
               <label className="label" htmlFor="lang">{t("form.lang")}</label>
-              <select id="lang" name="lang" className="field" defaultValue="tr">
-                {LANGS.map((l) => (
-                  <option key={l} value={l}>{l}</option>
+              <select id="lang" name="lang" className="field" defaultValue={defaultEpisodeLang(locale)}>
+                {EPISODE_LANGS.map((l) => (
+                  <option key={l} value={l}>{languageLabel(l)}</option>
                 ))}
               </select>
             </div>

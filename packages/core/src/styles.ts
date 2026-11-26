@@ -14,7 +14,7 @@ import type { LineStyle } from "./vector.ts";
 export interface StylePack {
   id: string;
   craft?: StyleCraft;
-  name: { tr: string; en: string };
+  name: { tr: string; en: string; it: string };
   /** Konuya göre seçen ajan için: hangi içeriklere yakışır (İngilizce). */
   suits: string;
   artStyle: string;
@@ -39,7 +39,7 @@ const NO_TEXT = ["text, letters, captions or watermarks in the image", "borders,
 export const STYLE_PACKS: readonly StylePack[] = [
   {
     id: "flat-explainer",
-    name: { tr: "Düz anlatım (explainer)", en: "Flat explainer" },
+    name: { tr: "Düz anlatım (explainer)", en: "Flat explainer", it: "Explainer piatto" },
     suits: "science, technology, how-things-work, economics, general explainers",
     artStyle: "bold flat geometric explainer illustration",
     palette: ["#1d2b53", "#2e86ab", "#f6ae2d", "#f26419", "#e8f1f2", "#86bbd8"],
@@ -53,7 +53,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "warm-documentary",
-    name: { tr: "Sıcak belgesel", en: "Warm documentary" },
+    name: { tr: "Sıcak belgesel", en: "Warm documentary", it: "Documentario caldo" },
     suits: "serious history, biography, true stories, social topics",
     artStyle: "muted semi-realistic documentary illustration",
     palette: ["#2f2a24", "#6b4f3a", "#a9845a", "#d8c3a5", "#8e9b90", "#c46a4a"],
@@ -67,7 +67,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "vintage-engraving",
-    name: { tr: "Eski gravür", en: "Vintage engraving" },
+    name: { tr: "Eski gravür", en: "Vintage engraving", it: "Incisione d'epoca" },
     suits: "19th-century history, industrial revolution, exploration, old inventions, science history",
     artStyle: "19th-century copperplate engraving with hatching",
     palette: ["#1b1a17", "#3d3a33", "#8a7f6a", "#d9ccb0", "#f2ead8", "#9c3d2e"],
@@ -81,7 +81,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "ottoman-miniature",
-    name: { tr: "Osmanlı minyatürü", en: "Ottoman miniature" },
+    name: { tr: "Osmanlı minyatürü", en: "Ottoman miniature", it: "Miniatura ottomana" },
     suits: "Ottoman, Persian, Mughal, Islamic golden age, Silk Road and medieval Middle East history",
     artStyle: "Ottoman miniature painting in flat perspective",
     palette: ["#1f3a5f", "#b8322a", "#d4a537", "#2f6b4f", "#f1e4c3", "#6d3b6b"],
@@ -96,7 +96,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   {
     id: "paper-cutout",
     craft: STYLE_CRAFTS["paper-cutout"],
-    name: { tr: "Kâğıt kesik", en: "Paper cut-out" },
+    name: { tr: "Kâğıt kesik", en: "Paper cut-out", it: "Carta ritagliata" },
     suits: "folk tales, nature, children's education, culture, gentle stories",
     artStyle: "layered paper cut-out collage",
     palette: ["#264653", "#2a9d8f", "#e9c46a", "#f4a261", "#e76f51", "#f8f1e5"],
@@ -110,7 +110,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "mid-century",
-    name: { tr: "50'ler modern", en: "Mid-century modern" },
+    name: { tr: "50'ler modern", en: "Mid-century modern", it: "Modernismo anni '50" },
     suits: "1950s–60s history, advertising, consumer products, space race, business stories",
     artStyle: "mid-century modern illustration",
     palette: ["#2b2d42", "#ef8354", "#f6d55c", "#3caea3", "#ede0d4", "#ed553b"],
@@ -124,7 +124,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "comic-pop",
-    name: { tr: "Çizgi roman", en: "Comic pop" },
+    name: { tr: "Çizgi roman", en: "Comic pop", it: "Fumetto pop" },
     suits: "action, heists, sports, pop culture, dramatic rivalries, superhero-like stories",
     artStyle: "bold comic book illustration with halftone shading",
     palette: ["#111111", "#e63946", "#f1c40f", "#1d70b8", "#f7f7f2", "#ff8c42"],
@@ -138,7 +138,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "noir",
-    name: { tr: "Kara film (noir)", en: "Film noir" },
+    name: { tr: "Kara film (noir)", en: "Film noir", it: "Film noir" },
     suits: "crime, mysteries, espionage, scandals, 1930s–50s cities, cold war",
     artStyle: "film noir illustration in high contrast",
     palette: ["#0b0c10", "#1f2833", "#45525e", "#c5c6c7", "#f0e6d2", "#b23a48"],
@@ -152,7 +152,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "blueprint",
-    name: { tr: "Teknik çizim (blueprint)", en: "Blueprint" },
+    name: { tr: "Teknik çizim (blueprint)", en: "Blueprint", it: "Disegno tecnico (blueprint)" },
     suits: "engineering, inventions, machines, architecture, computing, how-it's-built",
     artStyle: "technical blueprint drawing",
     palette: ["#0f3b66", "#15508a", "#e8f1fa", "#9fc4e8", "#ffd166", "#ffffff"],
@@ -166,7 +166,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "ukiyo-e",
-    name: { tr: "Japon baskı (ukiyo-e)", en: "Japanese woodblock" },
+    name: { tr: "Japon baskı (ukiyo-e)", en: "Japanese woodblock", it: "Xilografia giapponese (ukiyo-e)" },
     suits: "Japan, East Asia, samurai, the sea, nature, folklore",
     artStyle: "Japanese ukiyo-e woodblock print",
     palette: ["#1d3557", "#457b9d", "#e9d8a6", "#ae2012", "#264653", "#f4ede1"],
@@ -180,7 +180,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "art-deco",
-    name: { tr: "Art Deco", en: "Art Deco" },
+    name: { tr: "Art Deco", en: "Art Deco", it: "Art déco" },
     suits: "1920s–30s, luxury, ocean liners, skyscrapers, jazz age, early aviation",
     artStyle: "Art Deco poster illustration",
     palette: ["#0d1b2a", "#1b263b", "#c9a227", "#e0d5b7", "#8c1c13", "#3a6b6b"],
@@ -194,7 +194,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "constructivist",
-    name: { tr: "Konstrüktivist afiş", en: "Constructivist poster" },
+    name: { tr: "Konstrüktivist afiş", en: "Constructivist poster", it: "Manifesto costruttivista" },
     suits: "revolutions, the Soviet Union, propaganda, industrialisation, labour, political history",
     artStyle: "constructivist propaganda poster",
     palette: ["#d62828", "#1d1d1b", "#f2e8cf", "#6c757d", "#f77f00", "#ffffff"],
@@ -208,7 +208,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "storybook",
-    name: { tr: "Masal kitabı", en: "Storybook pastel" },
+    name: { tr: "Masal kitabı", en: "Storybook pastel", it: "Libro di fiabe pastello" },
     suits: "children, fairy tales, animals, gentle science for kids, bedtime stories",
     artStyle: "soft pastel children's storybook illustration",
     palette: ["#ffb4a2", "#e5989b", "#b5838d", "#6d6875", "#a8dadc", "#fff1e6"],
@@ -222,7 +222,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "kids-cartoon",
-    name: { tr: "Çocuk çizgi filmi", en: "Kids cartoon" },
+    name: { tr: "Çocuk çizgi filmi", en: "Kids cartoon", it: "Cartone per bambini" },
     suits: "fun facts, kids science, animals, food, playful topics",
     artStyle: "bright rounded TV cartoon",
     palette: ["#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93", "#fdfffc"],
@@ -236,7 +236,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "chalkboard",
-    name: { tr: "Kara tahta", en: "Chalkboard" },
+    name: { tr: "Kara tahta", en: "Chalkboard", it: "Lavagna d'ardesia" },
     suits: "math, physics, lessons, philosophy, step-by-step reasoning",
     artStyle: "chalk drawing on a green chalkboard",
     palette: ["#23382f", "#2f4a3e", "#f1f1e6", "#f2d16b", "#8fd3e8", "#f28b82"],
@@ -250,7 +250,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "synthwave",
-    name: { tr: "Neon synthwave", en: "Neon synthwave" },
+    name: { tr: "Neon synthwave", en: "Neon synthwave", it: "Synthwave al neon" },
     suits: "1980s, video games, computers, internet, future tech, AI",
     artStyle: "neon synthwave illustration",
     palette: ["#0d0221", "#261447", "#ff3864", "#2de2e6", "#f6019d", "#ffd319"],
@@ -264,7 +264,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "manuscript",
-    name: { tr: "Ortaçağ el yazması", en: "Medieval manuscript" },
+    name: { tr: "Ortaçağ el yazması", en: "Medieval manuscript", it: "Manoscritto medievale" },
     suits: "medieval Europe, crusades, monasteries, plagues, knights, castles",
     artStyle: "medieval illuminated manuscript painting (without page borders)",
     palette: ["#1e3a8a", "#b91c1c", "#d4a017", "#166534", "#f5ecd7", "#3f2e1f"],
@@ -278,7 +278,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "sepia-archive",
-    name: { tr: "Sepya arşiv", en: "Sepia archive" },
+    name: { tr: "Sepya arşiv", en: "Sepia archive", it: "Archivio seppia" },
     suits: "early 20th century, world wars, old photographs, immigration, early cinema",
     artStyle: "sepia-toned archival illustration",
     palette: ["#2b2118", "#5c4430", "#8f6f4e", "#c8ab83", "#efe2c8", "#7a2e1f"],
@@ -292,7 +292,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "monoline",
-    name: { tr: "Tek çizgi minimal", en: "Minimal monoline" },
+    name: { tr: "Tek çizgi minimal", en: "Minimal monoline", it: "Linea unica minimale" },
     suits: "business, productivity, psychology, abstract ideas, startups, finance",
     artStyle: "minimal monoline illustration with one accent colour",
     palette: ["#1f2933", "#f5f7fa", "#e4e7eb", "#3e4c59", "#ff6b35", "#9aa5b1"],
@@ -306,7 +306,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "nature-doc",
-    name: { tr: "Doğa belgeseli", en: "Nature documentary" },
+    name: { tr: "Doğa belgeseli", en: "Nature documentary", it: "Documentario naturalistico" },
     suits: "animals, ecosystems, oceans, geology, evolution, climate",
     artStyle: "naturalistic flat wildlife illustration",
     palette: ["#283618", "#606c38", "#dda15e", "#bc6c25", "#fefae0", "#3a7ca5"],
@@ -320,7 +320,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "space-sci-fi",
-    name: { tr: "Uzay bilimkurgu", en: "Space sci-fi" },
+    name: { tr: "Uzay bilimkurgu", en: "Space sci-fi", it: "Fantascienza spaziale" },
     suits: "astronomy, space exploration, physics, the future, rockets, planets",
     artStyle: "clean sci-fi space illustration",
     palette: ["#05070f", "#0b1d3a", "#3a86ff", "#8338ec", "#ffbe0b", "#e0e1dd"],
@@ -334,7 +334,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "gothic",
-    name: { tr: "Gotik karanlık", en: "Gothic dark" },
+    name: { tr: "Gotik karanlık", en: "Gothic dark", it: "Gotico oscuro" },
     suits: "horror stories, unsolved mysteries, legends, haunted places, dark history",
     artStyle: "dark gothic sketch illustration",
     palette: ["#0e0e10", "#2b2d42", "#4a4e69", "#8d99ae", "#d8d4c8", "#7f1d1d"],
@@ -348,7 +348,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "watercolor",
-    name: { tr: "Suluboya", en: "Watercolour" },
+    name: { tr: "Suluboya", en: "Watercolour", it: "Acquerello" },
     suits: "travel, art history, cities, food, cultures, poetry",
     artStyle: "loose watercolour illustration",
     palette: ["#355070", "#6d597a", "#b56576", "#e56b6f", "#eaac8b", "#fdf6ec"],
@@ -363,7 +363,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "pixel",
-    name: { tr: "Piksel (8-bit)", en: "Pixel 8-bit" },
+    name: { tr: "Piksel (8-bit)", en: "Pixel 8-bit", it: "Pixel art (8 bit)" },
     suits: "video game history, retro computing, internet culture, nostalgia",
     artStyle: "8-bit pixel art",
     palette: ["#1a1c2c", "#5d275d", "#b13e53", "#ef7d57", "#ffcd75", "#41a6f6"],
@@ -379,7 +379,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   // degradeleriyle sahte 3D; görsel/video modlarında promptPrefix gerçek 3D render ister.
   {
     id: "soft-3d",
-    name: { tr: "Yumuşak 3D", en: "Soft 3D" },
+    name: { tr: "Yumuşak 3D", en: "Soft 3D", it: "3D morbido" },
     suits: "psychology, self-help, emotions, relationships, everyday life lessons, motivation",
     artStyle: "stylised soft 3D animated character render",
     palette: ["#f4f1ea", "#ffd6a5", "#ffadad", "#9bb1ff", "#5e6ad2", "#2d3047"],
@@ -395,7 +395,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "clay",
-    name: { tr: "Kil animasyon", en: "Claymation" },
+    name: { tr: "Kil animasyon", en: "Claymation", it: "Animazione in plastilina" },
     suits: "humour, everyday life, food, family stories, quirky history, children",
     artStyle: "handmade plasticine claymation look",
     palette: ["#f2cc8f", "#e07a5f", "#81b29a", "#3d405b", "#f4f1de", "#c9ada7"],
@@ -411,7 +411,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "vinyl-toy",
-    name: { tr: "Oyuncak figür", en: "Vinyl toy" },
+    name: { tr: "Oyuncak figür", en: "Vinyl toy", it: "Giocattolo in vinile" },
     suits: "technology, products, startups, games, pop culture, quick explainers",
     artStyle: "glossy designer vinyl toy 3D look",
     palette: ["#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93", "#f7f7ff"],
@@ -427,7 +427,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "low-poly",
-    name: { tr: "Low-poly 3D", en: "Low-poly 3D" },
+    name: { tr: "Low-poly 3D", en: "Low-poly 3D", it: "3D low-poly" },
     suits: "geography, nature, science, technology, games, abstract ideas",
     artStyle: "faceted low-poly 3D illustration",
     palette: ["#264653", "#2a9d8f", "#e9c46a", "#f4a261", "#e76f51", "#f1faee"],
@@ -445,7 +445,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   {
     id: "risograph",
     craft: STYLE_CRAFTS["risograph"],
-    name: { tr: "Risograf baskı", en: "Risograph print" },
+    name: { tr: "Risograf baskı", en: "Risograph print", it: "Stampa risograph" },
     suits: "indie culture, music scenes, design, zines, startups, youth movements",
     artStyle: "two-ink risograph print with misregistration",
     palette: ["#ff48b0", "#0078bf", "#ffe800", "#f7f3e8", "#1d1d1b", "#00a95c"],
@@ -460,7 +460,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "stained-glass",
-    name: { tr: "Vitray", en: "Stained glass" },
+    name: { tr: "Vitray", en: "Stained glass", it: "Vetrata" },
     suits: "medieval history, cathedrals, religion, saints and legends, architecture",
     artStyle: "luminous stained-glass window panels",
     palette: ["#1b1b2f", "#b5179e", "#3a0ca3", "#4361ee", "#f9c80e", "#2a9d8f"],
@@ -476,7 +476,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   {
     id: "isometric",
     craft: STYLE_CRAFTS["isometric"],
-    name: { tr: "İzometrik diorama", en: "Isometric diorama" },
+    name: { tr: "İzometrik diorama", en: "Isometric diorama", it: "Diorama isometrico" },
     suits: "cities, infrastructure, logistics, factories, data centres, how systems work",
     artStyle: "clean isometric 3D diorama illustration",
     palette: ["#2b2d42", "#8d99ae", "#edf2f4", "#ef233c", "#3a86ff", "#ffbe0b"],
@@ -491,7 +491,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "linocut",
-    name: { tr: "Linol baskı", en: "Linocut print" },
+    name: { tr: "Linol baskı", en: "Linocut print", it: "Linoleografia" },
     suits: "folk tales, labour history, revolutions, rural life, protest, craft traditions",
     artStyle: "bold carved linocut relief print",
     palette: ["#111111", "#f4ede1", "#c1272d", "#e9b44c", "#3c5a40", "#7a6c5d"],
@@ -506,7 +506,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "bauhaus",
-    name: { tr: "Bauhaus geometri", en: "Bauhaus geometric" },
+    name: { tr: "Bauhaus geometri", en: "Bauhaus geometric", it: "Geometria Bauhaus" },
     suits: "design history, architecture, modernism, mathematics, logic, early 20th century",
     artStyle: "Bauhaus geometric composition",
     palette: ["#e63946", "#1d3557", "#f1c40f", "#f1faee", "#222222", "#a8dadc"],
@@ -521,7 +521,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "pictogram",
-    name: { tr: "Piktogram", en: "Pictogram" },
+    name: { tr: "Piktogram", en: "Pictogram", it: "Pittogramma" },
     suits: "statistics, demographics, economics, public health, elections, comparisons",
     artStyle: "standardised pictogram figures",
     palette: ["#264653", "#2a9d8f", "#e9c46a", "#e76f51", "#f4f4f4", "#8ab17d"],
@@ -536,7 +536,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "anime-cel",
-    name: { tr: "Anime (cel)", en: "Anime cel" },
+    name: { tr: "Anime (cel)", en: "Anime cel", it: "Anime (cel)" },
     suits: "youth stories, technology, sports, games, adventure, school life",
     artStyle: "Japanese anime cel-shaded illustration",
     palette: ["#2b2d42", "#ffcad4", "#a2d2ff", "#fff1e6", "#ff6b6b", "#4d908e"],
@@ -551,7 +551,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "byzantine-mosaic",
-    name: { tr: "Bizans mozaiği", en: "Byzantine mosaic" },
+    name: { tr: "Bizans mozaiği", en: "Byzantine mosaic", it: "Mosaico bizantino" },
     suits: "Byzantium, Rome, Constantinople, late antiquity, religion, empires",
     artStyle: "gold-ground Byzantine tesserae mosaic",
     palette: ["#c9a227", "#7b2d26", "#1f3a5f", "#e8dcc2", "#3d5a40", "#2b1d16"],
@@ -566,7 +566,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "egyptian-papyrus",
-    name: { tr: "Mısır duvar resmi", en: "Egyptian wall painting" },
+    name: { tr: "Mısır duvar resmi", en: "Egyptian wall painting", it: "Pittura murale egizia" },
     suits: "ancient Egypt, archaeology, pharaohs, early writing, Nile, early civilisations",
     artStyle: "ancient Egyptian tomb wall painting",
     palette: ["#c8a165", "#8c3b25", "#2e5e4e", "#1f4e79", "#f2e3c6", "#1a1a1a"],
@@ -581,7 +581,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "greek-vase",
-    name: { tr: "Yunan vazo resmi", en: "Greek black-figure" },
+    name: { tr: "Yunan vazo resmi", en: "Greek black-figure", it: "Ceramica greca a figure nere" },
     suits: "ancient Greece, mythology, philosophy, Olympics, theatre, democracy",
     artStyle: "black-figure Greek pottery painting",
     palette: ["#c46a3a", "#1b1b1b", "#e8b48a", "#8a3b1f", "#f3e0c7", "#5a2a14"],
@@ -596,7 +596,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "cave-painting",
-    name: { tr: "Mağara resmi", en: "Cave painting" },
+    name: { tr: "Mağara resmi", en: "Cave painting", it: "Pittura rupestre" },
     suits: "prehistory, human evolution, early tools, hunting, animals, first art",
     artStyle: "prehistoric ochre cave painting on rock",
     palette: ["#8b3a1f", "#c47a3d", "#2b2018", "#d9c3a0", "#a88b6a", "#6e4b32"],
@@ -611,7 +611,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "botanical-plate",
-    name: { tr: "Bilimsel levha", en: "Scientific plate" },
+    name: { tr: "Bilimsel levha", en: "Scientific plate", it: "Tavola scientifica" },
     suits: "biology, botany, natural history, medicine history, anatomy, discoveries",
     artStyle: "hand-tinted scientific specimen plate",
     palette: ["#2f3e2e", "#6a994e", "#bc4749", "#f2e8cf", "#a7c957", "#386641"],
@@ -626,7 +626,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "cyberpunk",
-    name: { tr: "Siberpunk", en: "Cyberpunk" },
+    name: { tr: "Siberpunk", en: "Cyberpunk", it: "Cyberpunk" },
     suits: "cybersecurity, hacking, AI, surveillance, future cities, crypto",
     artStyle: "rain-soaked neon cyberpunk illustration",
     palette: ["#0b0c1a", "#ff00a8", "#00e5ff", "#7b2ff7", "#f9f871", "#1f2240"],
@@ -641,7 +641,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "swiss-poster",
-    name: { tr: "İsviçre afişi", en: "Swiss modernist poster" },
+    name: { tr: "İsviçre afişi", en: "Swiss modernist poster", it: "Manifesto modernista svizzero" },
     suits: "business, transport, corporate history, design, brands, modern institutions",
     artStyle: "Swiss modernist grid poster illustration",
     palette: ["#e10600", "#111111", "#ffffff", "#0057b8", "#f2f2f2", "#ffcc00"],
@@ -656,7 +656,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "crayon",
-    name: { tr: "Pastel boya", en: "Crayon drawing" },
+    name: { tr: "Pastel boya", en: "Crayon drawing", it: "Disegno a pastelli" },
     suits: "children, family, early education, simple science for kids, feelings",
     artStyle: "child-like wax crayon drawing",
     palette: ["#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93", "#fffdf6"],
@@ -671,7 +671,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "graphite-sketch",
-    name: { tr: "Karakalem eskiz", en: "Graphite sketch" },
+    name: { tr: "Karakalem eskiz", en: "Graphite sketch", it: "Schizzo a grafite" },
     suits: "inventions, engineering, biographies of inventors, behind the scenes, design process",
     artStyle: "graphite pencil concept sketch",
     palette: ["#2b2b2b", "#5c5c5c", "#9a9a9a", "#d9d9d9", "#f5f3ee", "#c0392b"],
@@ -686,7 +686,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "silkscreen-travel",
-    name: { tr: "Serigrafi seyahat afişi", en: "Silkscreen travel poster" },
+    name: { tr: "Serigrafi seyahat afişi", en: "Silkscreen travel poster", it: "Manifesto turistico serigrafico" },
     suits: "national parks, geography, travel, outdoors, nature, landmarks",
     artStyle: "vintage silkscreen travel poster",
     palette: ["#264653", "#e9c46a", "#f4a261", "#e76f51", "#2a9d8f", "#f1e3c8"],
@@ -701,7 +701,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "anatolian-kilim",
-    name: { tr: "Anadolu kilimi", en: "Anatolian kilim" },
+    name: { tr: "Anadolu kilimi", en: "Anatolian kilim", it: "Kilim anatolico" },
     suits: "Anatolian culture, crafts, trade routes, textiles, villages, Seljuk and Ottoman daily life",
     artStyle: "woven Anatolian kilim pattern illustration",
     palette: ["#9b2226", "#1d3557", "#e9d8a6", "#ca6702", "#2a6041", "#3d2c2e"],
@@ -716,7 +716,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "ink-wash",
-    name: { tr: "Mürekkep yıkaması", en: "Ink wash" },
+    name: { tr: "Mürekkep yıkaması", en: "Ink wash", it: "Inchiostro acquerellato" },
     suits: "Chinese history, philosophy, Silk Road, tea, calligraphy cultures, contemplation",
     artStyle: "East Asian ink wash painting",
     palette: ["#111111", "#4a4a4a", "#8c8c8c", "#e8e2d6", "#b23a48", "#6b8f71"],
@@ -731,7 +731,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "technical-cutaway",
-    name: { tr: "Kesit çizimi", en: "Technical cutaway" },
+    name: { tr: "Kesit çizimi", en: "Technical cutaway", it: "Spaccato tecnico" },
     suits: "engines, machines, vehicles, inside the body, how things work inside, engineering",
     artStyle: "coloured technical cutaway illustration",
     palette: ["#1d3557", "#e63946", "#f1faee", "#a8dadc", "#457b9d", "#f4a261"],
@@ -746,7 +746,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "art-nouveau",
-    name: { tr: "Art Nouveau", en: "Art Nouveau" },
+    name: { tr: "Art Nouveau", en: "Art Nouveau", it: "Art nouveau" },
     suits: "belle époque, 1900s inventions, Paris, arts and crafts, theatre, early cinema",
     artStyle: "flowing Art Nouveau illustration",
     palette: ["#3d405b", "#81b29a", "#f2cc8f", "#e07a5f", "#f4f1de", "#9c6644"],
@@ -761,7 +761,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "whiteboard",
-    name: { tr: "Beyaz tahta", en: "Whiteboard doodle" },
+    name: { tr: "Beyaz tahta", en: "Whiteboard doodle", it: "Doodle su lavagna bianca" },
     suits: "business explainers, productivity, startups, education, processes, quick tutorials",
     artStyle: "marker whiteboard doodle illustration",
     palette: ["#1b1b1b", "#2563eb", "#dc2626", "#16a34a", "#f8fafc", "#f59e0b"],
@@ -776,7 +776,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "manga-screentone",
-    name: { tr: "Manga (tram)", en: "Manga screentone" },
+    name: { tr: "Manga (tram)", en: "Manga screentone", it: "Manga (retino)" },
     suits: "drama, rivalries, sports, competitions, tense moments, adventure",
     artStyle: "black-and-white manga with screentone",
     palette: ["#0d0d0d", "#ffffff", "#7a7a7a", "#bdbdbd", "#3a3a3a", "#d90429"],
@@ -791,7 +791,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "frosted-glass",
-    name: { tr: "Buzlu cam", en: "Frosted glass" },
+    name: { tr: "Buzlu cam", en: "Frosted glass", it: "Vetro satinato" },
     suits: "apps, AI, software products, modern tech, fintech, user experience",
     artStyle: "frosted glass gradient interface illustration",
     palette: ["#0f172a", "#6366f1", "#22d3ee", "#f472b6", "#e2e8f0", "#a78bfa"],
@@ -807,7 +807,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   // Boya ve malzeme çalışmaları: SVG ve üretilen görsellerde her biri kendine özgü biçim kurgusuyla.
   {
     id: "gouache",
-    name: { tr: "Guaj boya", en: "Gouache painting" },
+    name: { tr: "Guaj boya", en: "Gouache painting", it: "Pittura a guazzo" },
     suits: "food, cosy interiors, daily routines, travel, lifestyle",
     artStyle: "opaque hand-painted gouache illustration",
     palette: ["#283d3b", "#4f772d", "#e09f3e", "#c8553d", "#f4e9cd", "#607d8b"],
@@ -822,7 +822,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "oil-impasto",
-    name: { tr: "Dokulu yağlıboya", en: "Impasto oil painting" },
+    name: { tr: "Dokulu yağlıboya", en: "Impasto oil painting", it: "Olio a impasto materico" },
     suits: "art history, landscapes, biographies, agriculture, expressive stories",
     artStyle: "sculptural impasto oil-painted illustration",
     palette: ["#243047", "#557153", "#d4a373", "#b44c43", "#f5ead6", "#9a7aa0"],
@@ -837,7 +837,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "charcoal",
-    name: { tr: "Füzen", en: "Charcoal drawing" },
+    name: { tr: "Füzen", en: "Charcoal drawing", it: "Disegno a carboncino" },
     suits: "human stories, social history, portraits, difficult choices, reflective essays",
     artStyle: "expressive charcoal and eraser drawing",
     palette: ["#171717", "#3b3b3b", "#707070", "#a8a39b", "#e9e3d8", "#c4b8a5"],
@@ -852,7 +852,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "cyanotype",
-    name: { tr: "Siyanotip", en: "Cyanotype print" },
+    name: { tr: "Siyanotip", en: "Cyanotype print", it: "Cianotipia" },
     suits: "ocean life, botany, sunlight, photography history, scientific collections",
     artStyle: "Prussian-blue cyanotype photogram illustration",
     palette: ["#082b4c", "#114b75", "#2576a0", "#75b6cf", "#c9e6eb", "#f3f0e4"],
@@ -867,7 +867,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "scratchboard",
-    name: { tr: "Kazıma çizimi", en: "Scratchboard" },
+    name: { tr: "Kazıma çizimi", en: "Scratchboard", it: "Grattage su scratchboard" },
     suits: "nocturnal wildlife, survival, sea voyages, dramatic discoveries",
     artStyle: "white-on-black scratchboard illustration",
     palette: ["#101820", "#27313b", "#53616c", "#8b99a4", "#dce4e8", "#f8f4e8"],
@@ -882,7 +882,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "felt-applique",
-    name: { tr: "Keçe aplike", en: "Felt applique" },
+    name: { tr: "Keçe aplike", en: "Felt applique", it: "Applicazioni in feltro" },
     suits: "preschool learning, family stories, animals, seasons, gentle humour",
     artStyle: "layered felt applique textile illustration",
     palette: ["#315a67", "#73956f", "#e9b44c", "#ce6a6b", "#f4e8d0", "#806491"],
@@ -897,7 +897,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "embroidery",
-    name: { tr: "Nakış", en: "Embroidered textile" },
+    name: { tr: "Nakış", en: "Embroidered textile", it: "Tessuto ricamato" },
     suits: "craft traditions, folk stories, gardens, cultural heritage, slow living",
     artStyle: "directional thread embroidery illustration",
     palette: ["#f2e8cf", "#355070", "#6a994e", "#bc4749", "#d4a64a", "#8d5a6b"],
@@ -912,7 +912,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "sand-art",
-    name: { tr: "Kum sanatı", en: "Sand art" },
+    name: { tr: "Kum sanatı", en: "Sand art", it: "Sand art" },
     suits: "desert journeys, ancient trade, memory, transformation, archaeology",
     artStyle: "backlit sand animation illustration",
     palette: ["#24180f", "#593c25", "#926337", "#c7985c", "#e8c990", "#fff0c2"],
@@ -927,7 +927,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "paper-quilling",
-    name: { tr: "Kâğıt kıvırma", en: "Paper quilling" },
+    name: { tr: "Kâğıt kıvırma", en: "Paper quilling", it: "Quilling di carta" },
     suits: "creativity, celebrations, gardens, music, playful science",
     artStyle: "coiled paper quilling relief illustration",
     palette: ["#f4efe6", "#187b8a", "#e05d5d", "#e7b34b", "#665191", "#76a17b"],
@@ -942,7 +942,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "origami",
-    name: { tr: "Origami", en: "Origami folds" },
+    name: { tr: "Origami", en: "Origami folds", it: "Pieghe origami" },
     suits: "geometry, problem solving, birds, engineering, learning by doing",
     artStyle: "folded origami paper illustration",
     palette: ["#f5ecd7", "#d95d39", "#427aa1", "#679436", "#a77caa", "#283845"],
@@ -957,7 +957,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "wood-inlay",
-    name: { tr: "Ahşap kakma", en: "Wood inlay" },
+    name: { tr: "Ahşap kakma", en: "Wood inlay", it: "Intarsio ligneo" },
     suits: "craftsmanship, furniture, trade history, forests, traditional workshops",
     artStyle: "wood marquetry inlay illustration",
     palette: ["#35251c", "#68452e", "#a47148", "#cfaa78", "#f0ddba", "#82664b"],
@@ -972,7 +972,7 @@ export const STYLE_PACKS: readonly StylePack[] = [
   },
   {
     id: "terracotta-relief",
-    name: { tr: "Terakota rölyef", en: "Terracotta relief" },
+    name: { tr: "Terakota rölyef", en: "Terracotta relief", it: "Rilievo in terracotta" },
     suits: "ancient cities, archaeology, agriculture, mythology, daily life in antiquity",
     artStyle: "sculpted terracotta bas-relief illustration",
     palette: ["#612f23", "#9c4e35", "#bf7250", "#dc9b70", "#f0c7a0", "#483831"],

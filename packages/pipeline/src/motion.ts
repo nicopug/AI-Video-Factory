@@ -53,16 +53,19 @@ function sceneNumbers(s: MotionScene): number[] {
 }
 
 /**
- * Brifte yazıyla geçen küçük sayılar (İngilizce ve Türkçe, tam kelime). Yönetmen bunları rakamla yazar: brifteki
+ * Brifte yazıyla geçen küçük sayılar (İngilizce, Türkçe ve İtalyanca, tam kelime). Yönetmen bunları rakamla yazar: brifteki
  * "installed in one day" kartta "1 day" oldu ve üç sahne yanlışlıkla "temsili veri" rozeti taşıdı (24 Kas, 9:16 film
  * m6/m9/m10). Türkçe "bir" belirsizlik sözcüğü de olduğundan 1 her Türkçe brifte bilinir; 1 yanlış rozetin tek kaynağı
- * olmaktan iyidir.
+ * olmaktan iyidir. İtalyanca "un/uno/una" da tanımlıktır: 1 her İtalyanca brifte bilinir, aynı gerekçeyle.
  */
 const NUMBER_WORDS: Record<string, number> = {
   one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
   twenty: 20, thirty: 30, forty: 40, fifty: 50, hundred: 100, thousand: 1000, dozen: 12, half: 0.5,
   bir: 1, iki: 2, üç: 3, dört: 4, beş: 5, altı: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10, yirmi: 20, otuz: 30, kırk: 40,
   elli: 50, yüz: 100, bin: 1000, yarım: 0.5, buçuk: 0.5,
+  un: 1, uno: 1, una: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11,
+  dodici: 12, venti: 20, trenta: 30, quaranta: 40, cinquanta: 50, cento: 100, mille: 1000, dozzina: 12, mezzo: 0.5, mezza: 0.5,
+  metà: 0.5,
 };
 
 /** Brifin bildiği sayılar: rakamla yazılanlar ve yazıyla geçen küçük sayılar (NUMBER_WORDS). */

@@ -77,7 +77,10 @@ export function fitSize(lines: readonly string[], width: number, max: number, pe
 const NBSP = String.fromCharCode(0xa0);
 
 /** Sayıdan hiç ayrılmayan büyüklük kelimeleri. */
-const MAGNITUDES = new Set(["bin", "milyon", "milyar", "trilyon", "thousand", "million", "billion", "trillion"]);
+const MAGNITUDES = new Set([
+  "bin", "milyon", "milyar", "trilyon", "thousand", "million", "billion", "trillion",
+  "mila", "milione", "milioni", "miliardo", "miliardi", "bilione", "bilioni",
+]);
 
 /**
  * Sayı ardındaki kelimeyle bir satırda kalır, aradaki boşluk bölünmez olur: büyüklük kelimesiyle her yerde ("1,2 milyon"),

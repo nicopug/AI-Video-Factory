@@ -34,6 +34,11 @@ describe("konuşma vurguları", () => {
     expect(speechBeats([w("bilgisayar", 0, 200), w("anlatılacaktı", 210, 600)])).toEqual([{ at: 0, strength: 1, phrase: true }]);
     expect(speechBeats([w("42", 0, 300), w("ve", 310, 400), w("x", 900, 900), w("ve", 1000, 1100)])).toEqual([{ at: 1000, strength: 1, phrase: true }]);
     expect(speechBeats([])).toEqual([]);
+    // İtalyanca vurgulu ünlü hece sayılır: "felicità" dört hecedir.
+    expect(speechBeats([w("Oggi", 0, 300), w("la", 310, 500), w("tua", 510, 700), w("felicità", 710, 1300)])).toEqual([
+      { at: 0, strength: 1, phrase: true },
+      { at: 710, strength: 0.6, phrase: false },
+    ]);
   });
 
   it("el vurguları öbek başlarıdır, aralarında en az armGap", () => {

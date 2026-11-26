@@ -1,5 +1,6 @@
 import type { WordTiming } from "@ys/core";
 import { attachSuffix, sayAbbreviation, sayNumber } from "./numbers.ts";
+import { sayAbbreviationIt, sayNumberIt } from "./numbers-it.ts";
 
 /**
  * Seslendirmede yabancı terimlerin okunuşu (3 Kas, kullanıcı: Gemini TTS Türkçe anlatımın içindeki "C++"yı "si artı
@@ -117,11 +118,116 @@ export const LEXICON: Record<string, Record<string, string>> = {
     "≈": "yaklaşık",
     "~": "yaklaşık",
   },
+  /**
+   * İtalyanca: okunuş İtalyan yazımıyla (c/g e-i önünde yumuşak, "gi" = c, "ch"/"gh" sert, h okunmaz). Yazıldığı gibi
+   * doğru okunan adlar (Linux, Android, Perl) yoktur. Harfle okunan kısaltmalar İtalyanca harf adlarıyla ("acca" = H,
+   * "emme" = M); sözcük gibi okunanlar küçük harfle (COBOL → cobol), ses motoru harf harf okumasın. Sıradan bir
+   * İtalyanca sözcükle aynı yazılan kısaltma (USA "usa", CONI "coni") girmez: o sözcük de değişirdi.
+   */
+  it: {
+    "C++": "ci più più",
+    "C#": "ci sciarp",
+    "F#": "effe sciarp",
+    ".NET": "dot net",
+    JavaScript: "giavascript",
+    TypeScript: "taipscript",
+    Java: "giava",
+    Python: "paiton",
+    Ruby: "rubi",
+    Rust: "rast",
+    Swift: "suift",
+    Haskell: "askell",
+    Smalltalk: "smolltok",
+    BASIC: "beisic",
+    "Visual Basic": "visual beisic",
+    "Node.js": "nod gei es",
+    React: "riact",
+    Vue: "viu",
+    jQuery: "gei cueri",
+    GitHub: "ghit hab",
+    Unix: "iunix",
+    Windows: "uindous",
+    macOS: "mac o esse",
+    iOS: "ai o esse",
+    iPhone: "aifon",
+    iPad: "aipad",
+    iPod: "aipod",
+    Google: "gugol",
+    Microsoft: "maicrosoft",
+    Apple: "eppol",
+    Facebook: "feisbuk",
+    YouTube: "iutiub",
+    Twitter: "tuitter",
+    Oracle: "oracol",
+    Netscape: "netskeip",
+    Firefox: "fairfox",
+    Chrome: "crom",
+    Docker: "doker",
+    Kubernetes: "kubernetis",
+    blockchain: "blokcein",
+    software: "softuer",
+    hardware: "harduer",
+    startup: "startap",
+    online: "onlain",
+    email: "imeil",
+    "e-mail": "imeil",
+    IBM: "i bi emme",
+    SQL: "esse cu elle",
+    MySQL: "mai esse cu elle",
+    PHP: "pi acca pi",
+    HTML: "acca ti emme elle",
+    CSS: "ci esse esse",
+    API: "a pi i",
+    CPU: "ci pi u",
+    GPU: "gi pi u",
+    USB: "u esse bi",
+    PC: "pi ci",
+    UE: "u e",
+    "Wi-Fi": "uai fai",
+    "Silicon Valley": "silicon valli",
+    "3D": "tre di",
+    "2D": "due di",
+    // Sözcük gibi okunan kısaltmalar: küçük harfle verilir ki ses motoru heceleyip harflemesin.
+    COBOL: "cobol",
+    FORTRAN: "fortran",
+    ALGOL: "algol",
+    LISP: "lisp",
+    ENIAC: "eniac",
+    UNIVAC: "univac",
+    DOS: "dos",
+    "MS-DOS": "emme esse dos",
+    BIOS: "bios",
+    RAM: "ram",
+    ROM: "rom",
+    NASA: "nasa",
+    NATO: "nato",
+    UNESCO: "unesco",
+    UNICEF: "unicef",
+    FIAT: "fiat",
+    RAI: "rai",
+    ONU: "onu",
+    URSS: "urss",
+    ISTAT: "istat",
+    INPS: "inps",
+    CERN: "cern",
+    ENEL: "enel",
+    UEFA: "uefa",
+    FIFA: "fifa",
+    "≈": "circa",
+    "~": "circa",
+  },
 };
 
+/**
+ * İtalyancada kesme işaretli tanımlık ve edat önekleri ("l'iPhone", "dell'IBM", "un'API", "nell'800"): terim kesmeden
+ * sonradır, önek önündeki işaretlere katılır (Türkçede kesmeden sonrası ektir, İtalyancada öncesi tanımlıktır).
+ */
+const ELISION_IT = /^(?:l|un|d|c|s|m|t|v|n|ch|dell|dall|nell|sull|coll|pell|all|quest|quell|bell|sant|tutt|anch|com|dov|cos|quand)['’](?=\S)/iu;
+
 /** Bir terimin metindeki parçası: önündeki işaretler, kendisi ve ardındaki ek/noktalama ("C++'ın," → "", "C++", "'ın,"). */
-function split(token: string): { lead: string; core: string; tail: string } {
-  const lead = /^["'“‘«(\[]*/.exec(token)![0];
+function split(token: string, lang = ""): { lead: string; core: string; tail: string } {
+  let lead = /^["'“‘«(\[]*/.exec(token)![0];
+  if (lang === "it") lead += ELISION_IT.exec(token.slice(lead.length))?.[0] ?? "";
   const rest = token.slice(lead.length);
   // Kesme işaretinden sonrası Türkçe ektir; sondaki noktalama da kuyruktur. Simgeyle biten terim ("C++", "C#") korunur.
   const apostrophe = rest.search(/['’]\p{L}/u);
@@ -146,12 +252,13 @@ export interface SayPlan {
 
 /**
  * Metni TTS için okunuşa çevirir. terms: yazılış → okunuş (birden çok kelimelik ad da olur: "Steve Jobs"). En uzun
- * eşleşme önce; eşleşme kelimenin tamamıdır, büyük/küçük harf duyarsız. lang "tr" ise sözlükte olmayan sayılar
- * Türkçe okunur (numbers.ts; "II. Mehmed", "1,5 milyon", "%75"); sözlük önce gelir (ad içindeki farklı okunan numara).
+ * eşleşme önce; eşleşme kelimenin tamamıdır, büyük/küçük harf duyarsız. lang "tr" ya da "it" ise sözlükte olmayan sayılar
+ * o dilde okunur (numbers.ts: "II. Mehmed", "1,5 milyon", "%75"; numbers-it.ts: "Enrico VIII", "1,5 milioni", "75%";
+ * İtalyancada "l'", "dell'" gibi önekler terimden ayrılır); sözlük önce gelir (ad içindeki farklı okunan numara).
  */
 export function sayPlan(text: string, terms: Record<string, string>, lang = ""): SayPlan {
   const tokens = text.split(/\s+/).filter(Boolean);
-  const parts = tokens.map(split);
+  const parts = tokens.map((t) => split(t, lang));
   const keys = Object.entries(terms)
     .map(([written, spoken]) => ({ parts: written.split(/\s+/).filter(Boolean).map((w) => w.toLowerCase()), written, spoken: spoken.trim() }))
     .filter((k) => k.parts.length && k.spoken)
@@ -163,7 +270,7 @@ export function sayPlan(text: string, terms: Record<string, string>, lang = ""):
       k.parts.every((part, j) => {
         const tok = tokens[i + j];
         if (tok === undefined) return false;
-        const { lead, core, tail } = split(tok);
+        const { lead, core, tail } = split(tok, lang);
         // Çok kelimelik adın iç kelimelerinde ek ya da noktalama olmaz.
         const inner = j > 0 && lead !== "";
         const open = j < k.parts.length - 1 && tail !== "";
@@ -171,7 +278,10 @@ export function sayPlan(text: string, terms: Record<string, string>, lang = ""):
       }),
     );
     if (!hit) {
-      const num = lang === "tr" ? (sayNumber(parts, i) ?? sayAbbreviation(parts, i)) : undefined;
+      const num =
+        lang === "tr" ? (sayNumber(parts, i) ?? sayAbbreviation(parts, i))
+        : lang === "it" ? (sayNumberIt(parts, i) ?? sayAbbreviationIt(parts, i))
+        : undefined;
       if (num) {
         groups.push({ written: tokens.slice(i, i + num.take), spoken: num.spoken.split(/\s+/) });
         i += num.take;
@@ -182,8 +292,8 @@ export function sayPlan(text: string, terms: Record<string, string>, lang = ""):
       continue;
     }
     const written = tokens.slice(i, i + hit.parts.length);
-    const first = split(written[0]!);
-    const last = split(written.at(-1)!);
+    const first = split(written[0]!, lang);
+    const last = split(written.at(-1)!, lang);
     // Açılımla okunan kısaltmada ek yeniden kurulur ("ABD'ye" → "Amerika Birleşik Devletleri'ne"; numbers.ts).
     const expanded = lang === "tr" && /^\p{Lu}{2,6}$/u.test(first.core) && /\s/.test(hit.spoken);
     const tail = expanded ? last.tail.replace(/^(['’])(\p{L}+)/u, (_all, mark: string, suffix: string) => mark + attachSuffix(hit.spoken, suffix)) : last.tail;

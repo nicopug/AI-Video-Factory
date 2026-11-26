@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { VOICES } from "../lib/voices";
 import { uploadFile } from "./footage-form";
+import { defaultEpisodeLang, EPISODE_LANGS, languageLabel } from "../lib/languages";
 import { useI18n } from "./locale-provider";
 
-const LANGS = ["tr", "en", "es", "pt-BR", "de", "fr", "ar", "hi", "ja", "id"];
 /** Filmde kullanılabilen görseller (@ys/pipeline MOTION_IMAGE_EXTS). */
 export const MOTION_ACCEPT = ".jpg,.jpeg,.png,.webp";
 /** Marka renkleri: virgül ya da boşlukla ayrılmış #RRGGBB'ler (en çok 6). */
@@ -28,7 +28,7 @@ interface Item {
  */
 export function MotionForm() {
   const router = useRouter();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [items, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
@@ -111,9 +111,9 @@ export function MotionForm() {
             </div>
             <div>
               <label className="label" htmlFor="lang">{t("form.lang")}</label>
-              <select id="lang" name="lang" className="field" defaultValue="tr">
-                {LANGS.map((l) => (
-                  <option key={l} value={l}>{l}</option>
+              <select id="lang" name="lang" className="field" defaultValue={defaultEpisodeLang(locale)}>
+                {EPISODE_LANGS.map((l) => (
+                  <option key={l} value={l}>{languageLabel(l)}</option>
                 ))}
               </select>
             </div>

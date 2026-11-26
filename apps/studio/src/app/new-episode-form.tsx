@@ -1,5 +1,6 @@
 "use client";
 
+import { foldCase } from "@ys/core/fold";
 import { formatText } from "@ys/core/messages";
 import type { EpisodeEstimate, LibraryCharacter, MotionMode, SeriesSummary } from "@ys/pipeline/light";
 import { Sparkles } from "lucide-react";
@@ -11,12 +12,12 @@ import type { MessageKey } from "../lib/i18n";
 import { VOICES } from "../lib/voices";
 import { errorKey } from "../lib/errors";
 import { providerText } from "../lib/text";
+import { defaultEpisodeLang, EPISODE_LANGS, languageLabel } from "../lib/languages";
 import { useI18n } from "./locale-provider";
 import { CustomStyleEditor } from "./custom-style-editor";
 import { StyleGallery, type SampleKeys } from "./style-gallery";
 import { CharacterBankPicker } from "./character-bank-picker";
 
-const LANGS = ["tr", "en", "es", "pt-BR", "de", "fr", "ar", "hi", "ja", "id"];
 
 const MODES: MotionMode[] = ["animated", "mixed", "still", "vector"];
 
@@ -74,7 +75,7 @@ export function NewEpisodeForm({
   const [bankCast, setBankCast] = useState<string[]>([]);
   const [budget, setBudget] = useState(20);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const findSeries = (name: string) => series.find((s) => s.name.trim().toLocaleLowerCase("tr") === name.trim().toLocaleLowerCase("tr"));
+  const findSeries = (name: string) => series.find((s) => foldCase(s.name.trim()) === foldCase(name.trim()));
   const [matched, setMatched] = useState<SeriesSummary | undefined>(() => (initialSeries ? findSeries(initialSeries) : undefined));
 
   // Var olan bir seri seçilince ayarlar serinin son bölümünden doldurulur (dil, süre, mod, paket, ses, bütçe).
@@ -278,9 +279,9 @@ export function NewEpisodeForm({
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <div>
               <label className="label" htmlFor="lang">{t("form.lang")}</label>
-              <select id="lang" name="lang" className="field" defaultValue="tr">
-                {LANGS.map((l) => (
-                  <option key={l} value={l}>{l}</option>
+              <select id="lang" name="lang" className="field" defaultValue={defaultEpisodeLang(locale)}>
+                {EPISODE_LANGS.map((l) => (
+                  <option key={l} value={l}>{languageLabel(l)}</option>
                 ))}
               </select>
             </div>

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { LocalizedError, msg } from "@ys/core";
+import { LocalizedError, msg, searchKey } from "@ys/core";
 import { type AssetStore } from "@ys/storage";
 import { progressOf, runStatusOf, STALL_AFTER_MS, type Progress, type RunStatus } from "./estimate.ts";
 import { draftBelow, STAGES, type EpisodeState, type Stage } from "./state.ts";
@@ -104,8 +104,8 @@ export async function readEpisodeSummary(store: AssetStore, id: string, force = 
 }
 
 export function querySummaries(list: SummaryList, query: SummaryQuery = {}) {
-  const term = (query.q ?? "").trim().toLocaleLowerCase("tr");
-  const episodes = list.episodes.filter((e) => (!term || `${e.title ?? ""} ${e.input.topic}`.toLocaleLowerCase("tr").includes(term))
+  const term = searchKey((query.q ?? "").trim());
+  const episodes = list.episodes.filter((e) => (!term || searchKey(`${e.title ?? ""} ${e.input.topic}`).includes(term))
     && (query.series === undefined || (query.series === "-" ? !seriesOf(e) : sameSeries(seriesOf(e), query.series)))
     && (!query.status || summaryStatus(e).status === query.status))
     .sort((a, b) => (query.sort === "oldest" ? 1 : -1) * (a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id)));

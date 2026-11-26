@@ -14,13 +14,17 @@ export const TYPOGRAPHY_PAIRS: Readonly<Record<Typography["pair"], TypographyPai
 };
 
 export const TURKISH_FONT_SAMPLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 ÇĞİÖŞÜçğıöşü";
+/** İtalyancanın vurgulu harfleri ve tırnakları (büyük harfle başlayan "È" de cümle başında sık). */
+export const ITALIAN_FONT_SAMPLE = "ÀÈÉÌÒÙàèéìíòóùú«»";
+/** Yazı tiplerinde bulunması gereken harfler: desteklenen tipografi dillerinin (tr, en, it) hepsi. */
+export const FONT_SAMPLE = `${TURKISH_FONT_SAMPLE}${ITALIAN_FONT_SAMPLE}`;
 export const fontAlias = (face: Typeface, subset: "latin" | "latin-ext") => `YS-${face.id}-${face.weight}-${subset}`;
 export const fontAsset = (face: Typeface, subset: "latin" | "latin-ext") => `typography/${face.id}-${subset}-${face.weight}-normal.woff`;
 export const fontFamily = (face: Typeface) => `'${fontAlias(face, "latin-ext")}', '${fontAlias(face, "latin")}', ${face.generic}`;
 
 /** Deterministic choices from the existing style identity; no model, network or random selection. */
 export function typographyForStyle(style: { pack?: string; craftPreset?: string } | undefined, lang: string): Typography | undefined {
-  if (!/^(?:tr|en)(?:-|$)/i.test(lang)) return undefined;
+  if (!/^(?:tr|en|it)(?:-|$)/i.test(lang)) return undefined;
   const pack = style?.craftPreset ?? style?.pack ?? "";
   if (["isometric", "blueprint", "chalkboard", "ascii-crt", "pixel-art", "space-sci-fi", "synthwave"].includes(pack)) return { pair: "technical" };
   if (["paper-poster", "risograph", "comic-pop", "constructivist", "art-deco", "mid-century"].includes(pack)) return { pair: "poster" };

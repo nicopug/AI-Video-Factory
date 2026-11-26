@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { fontAsset, TYPOGRAPHY_PAIRS, TURKISH_FONT_SAMPLE, type Typography } from "@ys/core";
+import { FONT_SAMPLE, fontAsset, TYPOGRAPHY_PAIRS, type Typography } from "@ys/core";
 import { missingWoffGlyphs } from "./woff-glyphs.ts";
 
 const require = createRequire(import.meta.url);
@@ -16,7 +16,7 @@ export async function stageTypography(selection: Typography | undefined, publicD
       const source = require.resolve(`@fontsource/${face.id}/files/${file.slice("typography/".length)}`);
       return { file, bytes: await readFile(source) };
     }));
-    const missing = missingWoffGlyphs(parts.map((p) => p.bytes), TURKISH_FONT_SAMPLE);
+    const missing = missingWoffGlyphs(parts.map((p) => p.bytes), FONT_SAMPLE);
     if (missing.length) throw new Error(`Font ${face.family} ${face.weight} lacks required glyphs: ${missing.join(" ")}`);
     for (const { file, bytes } of parts) {
       const target = join(publicDir, file);

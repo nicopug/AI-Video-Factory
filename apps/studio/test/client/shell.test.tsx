@@ -47,6 +47,20 @@ describe("LanguageSwitch / useI18n", () => {
     expect(screen.getByRole("button", { name: "en" }).getAttribute("aria-pressed")).toBe("true");
   });
 
+  it("İtalyanca seçilebilir; İtalyanca sağlayıcıda IT basılıdır ve metinler İtalyancadır", () => {
+    renderIn(<LanguageSwitch />, "tr");
+    fireEvent.click(screen.getByRole("button", { name: "it" }));
+    expect(document.cookie).toContain("ys-lang=it");
+    cleanup();
+    function Probe() {
+      const { locale, t, fmt } = useI18n();
+      return <span>{`${locale}:${t("common.loading")}:${fmt.number(12345)}`}</span>;
+    }
+    renderIn(<><LanguageSwitch /><Probe /></>, "it");
+    expect(screen.getByRole("button", { name: "it" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("it:Caricamento…:12.345")).toBeTruthy();
+  });
+
   it("sağlayıcı yoksa varsayılan dil Türkçe", () => {
     function Probe() {
       const { locale, t } = useI18n();

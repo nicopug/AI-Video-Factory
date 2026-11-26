@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { LocalizedError, msg, ResearchBook, ResearchMutation, type ResearchClaim, type ResearchContext } from "@ys/core";
 import { getJson, putJson, type AssetStore } from "@ys/storage";
+import { inEpisodeLang } from "./lang-text.ts";
 import type { EpisodeState } from "./state.ts";
 import { acquireLock } from "./lock.ts";
 
@@ -111,7 +112,7 @@ export async function researchCredits(store: AssetStore, state: EpisodeState): P
   const view = await readResearchExport(store, state);
   const used = new Set(view.claims.filter((c) => c.status === "supported").flatMap((c) => c.links.filter((l) => l.relation === "supports").map((l) => l.sourceId)));
   const lines = view.sources.filter((s) => used.has(s.id)).map((s) => `${s.title}${s.publisher ? ` — ${s.publisher}` : ""}${s.date ? ` (${s.date})` : ""} — ${s.url}`);
-  return lines.length ? [state.input.lang.startsWith("tr") ? "Anlatım kaynakları:" : "Narration sources:", ...lines] : [];
+  return lines.length ? [inEpisodeLang(state.input.lang, { tr: "Anlatım kaynakları:", en: "Narration sources:", it: "Fonti della narrazione:" }), ...lines] : [];
 }
 
 export async function readResearchExport(store: AssetStore, state: EpisodeState) {

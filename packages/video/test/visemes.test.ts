@@ -45,4 +45,12 @@ describe("ağız şekilleri (vizem)", () => {
     expect(said).toContain("A");
     expect(visemeCues([w("C++", 0, 900)]).map((c) => c.value)).not.toContain("A");
   });
+
+  it("İtalyanca vurgulu ünlüler kendi şeklini alır ve ünlü kadar sürer", () => {
+    expect(visemeCues([w("città", 0, 500)]).map((c) => c.value)).toEqual(["B", "D", "X"]);
+    expect(visemeCues([w("perché", 0, 1000)]).map((c) => c.value)).toEqual(["A", "C", "B", "C", "X"]);
+    expect(visemeCues([w("Però", 0, 600), w("più", 600, 900), w("sì", 900, 1100), w("né", 1100, 1300), w("ló", 1300, 1500), w("ú", 1500, 1700), w("í", 1700, 1900), w("á", 1900, 2100)]).map((c) => c.value)).toEqual(
+      ["A", "C", "B", "E", "A", "B", "F", "B", "C", "H", "E", "F", "B", "D", "X"],
+    );
+  });
 });

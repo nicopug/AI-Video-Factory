@@ -85,6 +85,15 @@ describe("NewEpisodeForm", () => {
     expect(api.creates[0]).toMatchObject({ series: series[0]!.name, motionMode: "vector", lineStyle: "ink", minutes: 5, budgetUsd: 7 });
   });
 
+  it("İtalyanca arayüzde bölüm dili varsayılan olarak İtalyancadır ve diller kendi adlarıyla listelenir", async () => {
+    const api = mockApi();
+    renderIn(<NewEpisodeForm />, "it");
+    expect(field<HTMLSelectElement>("lang").value).toBe("it");
+    expect([...field<HTMLSelectElement>("lang").querySelectorAll("option")].map((o) => o.textContent)).toContain("Italiano (it)");
+    await tick(400);
+    expect(api.estimates[0]).toMatchObject({ lang: "it" });
+  });
+
   it("açılışta 400 ms sonra tahmin ister; tahmin, mod karşılaştırması ve uyarılar görünür", async () => {
     const estimates = makeEstimates();
     estimates.animated = makeEstimate("animated", {

@@ -28,6 +28,12 @@ describe("telaffuz ajanı", () => {
     expect(params!.options.systemPrompt).toContain("Numbers, years, percentages");
     await expect(pronouncer({ language: "en", text: "Gürel", known: [] }, { queryFn })).rejects.toThrow(AgentError);
     expect(await text()).toBe("Narration:\nGürel");
+    // İtalyanca: örnekler İtalyan yazımıyla; tanımlık önek terimin parçası değildir.
+    await expect(pronouncer({ language: "it-IT", text: "l'iPhone", known: [] }, { queryFn })).rejects.toThrow(AgentError);
+    expect(params!.options.systemPrompt).toContain("C++ → ci più più");
+    expect(params!.options.systemPrompt).toContain("Elided articles");
+    expect(params!.options.systemPrompt).not.toContain("si pılas pılas");
+    expect(params!.options.systemPrompt).toContain("Never invent");
   });
 
   it("çıktı şeması: yazılış ve okunuş zorunlu", () => {

@@ -19,6 +19,7 @@ Bir konudan seslendirilmiş, animasyonlu YouTube videosu üretin. Claude ajanlar
 - **Kendi görüntünüzden Short:** video ve fotoğraflarınızı yükleyin, süreyi seçin (15–180 sn); AI anlatımla ya da orijinal konuşmayla, altyazı, ekran yazıları, müzik ve efektle 9:16 bir Short kurgular.
 - **Hareketli grafik filmi:** bir brif, marka renkleri ve logodan, sentezlenen müziğin vuruşuna kesilen kinetik yazı, grafik, diyagram, kart montajı, parçacık alanı ve 3D nesneden bir film; insan ve çizim yok, anlatım isteğe bağlı, 16:9 ya da 9:16.
 - **YouTube videosundan Short:** uzun bir videonuz sahne sahne incelenip sahne günlüğü, kesilecek yerler ve sıralı Short adaylarına dönüşür; seçtikleriniz dikey Short olur.
+- **MCP sunucusu:** Stüdyo'yu açmadan Claude Code, Claude Desktop ya da başka bir MCP istemcisinden bölüm oluşturun, inceleyin, onaylayın ve üretin ([MCP sunucusu](docs/MCP.md)).
 - **ACP ile istediğiniz model:** Claude'un yanında her ajan, Antigravity (`agy`) gibi bir Agent Client Protocol ajanında ve onun Gemini, Claude ya da GPT-OSS modelleriyle çalışabilir; seçim Modeller sayfasında ajan başına yapılır. Bütün ajanları böyle çalışan anlatımsız bir hareketli grafik filmi hiçbir ücret doğurmaz.
 - **Üretim boyunca inceleme:** senaryo ve konsept onayları, çekim önizlemeleri ve çizim denetimleri. Render'dan önce her kare bir kontrol listesiyle denetlenir ve 8/10 almalıdır; barajın altındaki sahneler yeniden planlanır, altında kalan sahne varken render onayınızı bekler. Seçili çekimleri bir notla yeniden yaptırabilir, bölümü render etmeden tarayıcıda oynatabilirsiniz.
 - **Kaldığı yerden süren, maliyeti izlenen üretim:** aşama kaydı, üretim önbelleği, yedek sağlayıcı ve ücretli çağrılardan önce tahmin.
@@ -340,6 +341,7 @@ Ayrıntılı rehberler İngilizce tutulur; proje planı Türkçedir.
 | Kurmak, yapılandırmak veya güncellemek | [Başlangıç](docs/GETTING_STARTED.md) |
 | Tarayıcıda bölüm oluşturmak ve düzenlemek | [Stüdyo](docs/STUDIO.md) |
 | Üretimi terminalden yönetmek | [CLI](docs/CLI.md) |
+| Üretimi Claude Code ya da Claude Desktop'tan yönetmek | [MCP sunucusu](docs/MCP.md) |
 | Stilleri, animasyonu ve üretim davranışını incelemek | [Üretim özellikleri](docs/FEATURES.md) |
 | Düzenleme, kaynak ve kalite denetimi araçlarını bulmak | [Doküman dizini](docs/README.md) |
 | Kod tabanı veya sürümler üzerinde çalışmak | [Geliştirme](docs/DEVELOPMENT.md) |

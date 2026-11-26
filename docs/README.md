@@ -1,6 +1,6 @@
 # Documentation
 
-[English overview](../README.md) · [Türkçe özet](../README-TR.md)
+[English overview](../README.md) · [Türkçe özet](../README-TR.md) · [Panoramica in italiano](../README-IT.md)
 
 Start with **[Getting started](GETTING_STARTED.md)**, then follow the **[Studio guide](STUDIO.md)** or **[CLI guide](CLI.md)**. Detailed guides are maintained in English; the project plan is in Turkish.
 
@@ -11,6 +11,7 @@ Start with **[Getting started](GETTING_STARTED.md)**, then follow the **[Studio 
 | [Getting started](GETTING_STARTED.md) | Requirements, installation, optional Docker/Manim setup, configuration and updates |
 | [Studio](STUDIO.md) | Search/filter the library, apply series presets, follow next actions, review and export episodes |
 | [CLI](CLI.md) | Episode commands, options, character bank and diagnostics |
+| [MCP server](MCP.md) | Create, review, approve and run episodes from Claude Code or Claude Desktop without the Studio |
 | [Environment diagnostics](DOCTOR.md) | Check local tools without generation or paid calls |
 | [Production features](FEATURES.md) | Pipeline, style packs, reference checks, reuse, sound and cost controls |
 

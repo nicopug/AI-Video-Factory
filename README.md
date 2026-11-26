@@ -19,6 +19,7 @@ Turn a topic into a narrated, animated YouTube video. Claude agents write the st
 - **Shorts from your own footage:** upload videos and photos, pick a length (15–180 s), and AI edits a 9:16 Short with narration or the original speech, captions, on-screen texts, music and sound effects.
 - **Motion-graphics films:** from a brief, brand colours and a logo, a film of kinetic type, charts, diagrams, card montages, particle fields and 3D objects cut on the beat to a synthesized score; no people, no drawings, narration optional, 16:9 or 9:16.
 - **Shorts from a YouTube video:** a long video of yours is analysed scene by scene into a scene log, cuts and ranked Short candidates; the ones you pick become vertical Shorts.
+- **An MCP server:** create, review, approve and run episodes from Claude Code, Claude Desktop or any MCP client, without opening the Studio ([MCP server](docs/MCP.md)).
 - **Any model through ACP:** besides Claude, each agent can run on an Agent Client Protocol agent such as Antigravity (`agy`), with its Gemini, Claude or GPT-OSS models, picked per agent on the Models page. A motion-graphics film without narration whose agents all run this way costs nothing.
 - **Review throughout production:** script and concept approvals, shot previews and drawing checks. Before the render every frame is checked against a checklist and must score 8/10; scenes below the bar are replanned, and while any stays below, the render waits for your approval. Re-create selected shots with a note, and play an episode in the browser without rendering it.
 - **Resumable, cost-aware production:** saved stage progress, generation caching, provider fallback and estimates before paid calls.
@@ -338,6 +339,7 @@ Every agent above can run on Claude or on an ACP agent, chosen per agent on the 
 | Install, configure or update | [Getting started](docs/GETTING_STARTED.md) |
 | Create and revise episodes in the browser | [Studio](docs/STUDIO.md) |
 | Run production from the terminal | [CLI](docs/CLI.md) |
+| Drive production from Claude Code or Claude Desktop | [MCP server](docs/MCP.md) |
 | Explore styles, animation and production behavior | [Production features](docs/FEATURES.md) |
 | Find editing, source and quality-review tools | [Documentation index](docs/README.md) |
 | Work on the codebase or releases | [Development](docs/DEVELOPMENT.md) |

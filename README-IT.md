@@ -19,6 +19,7 @@ Trasforma un argomento in un video YouTube narrato e animato. Gli agenti Claude 
 - **Short dai tuoi filmati:** carica video e foto, scegli una durata (15–180 s) e l'IA monta uno Short 9:16 con narrazione o con il parlato originale, sottotitoli, testi a schermo, musica ed effetti sonori.
 - **Film di motion graphics:** da un brief, i colori del marchio e un logo, un film di tipografia cinetica, grafici, diagrammi, montaggi di schede, campi di particelle e oggetti 3D montati a tempo su una colonna sonora sintetizzata; niente persone, niente disegni, narrazione facoltativa, 16:9 o 9:16.
 - **Short da un video YouTube:** un tuo video lungo viene analizzato scena per scena in un registro delle scene, tagli e candidati Short ordinati; quelli che scegli diventano Short verticali.
+- **Un server MCP:** crea, rivedi, approva e produci episodi da Claude Code, Claude Desktop o qualsiasi client MCP, senza aprire lo Studio ([server MCP](#server-mcp)).
 - **Qualsiasi modello tramite ACP:** oltre a Claude, ogni agente può girare su un agente Agent Client Protocol come Antigravity (`agy`), con i suoi modelli Gemini, Claude o GPT-OSS, scelti per agente nella pagina Modelli. Un film di motion graphics senza narrazione i cui agenti girano tutti così non costa nulla.
 - **Revisione durante tutta la produzione:** approvazioni di sceneggiatura e concept, anteprime delle inquadrature e controlli dei disegni. Prima del render ogni fotogramma viene verificato con una checklist e deve ottenere 8/10; le scene sotto la soglia vengono ripianificate e, finché una resta sotto, il render attende la tua approvazione. Ricrea le inquadrature scelte con una nota e riproduci un episodio nel browser senza renderizzarlo.
 - **Produzione riprendibile e attenta ai costi:** avanzamento salvato per fase, cache delle generazioni, fornitori di riserva e stime prima delle chiamate a pagamento.
@@ -33,6 +34,16 @@ Cosa richiede ogni tipo, i passi che attraversa e cosa consegna sono in [Tipi di
 - **Sincronizzazione labiale:** le vocali accentate (à, è, é, ì, ò, ù) danno la forma della bocca giusta e contano come sillabe per i gesti di enfasi.
 - **Mappe e crediti:** i nomi dei paesi sulle mappe e le righe delle fonti nella descrizione sono in italiano.
 - **CLI in italiano:** imposta `YS_LOCALE=it` (per esempio nel file `.env`) e aiuto, log, errori e riepiloghi della CLI sono in italiano.
+
+## Server MCP
+
+Per usare la fabbrica senza lo Studio, ad esempio da Claude Code o Claude Desktop, registra il server MCP del progetto (sostituisci `/percorso/AI-Video-Factory` con il percorso assoluto della tua copia):
+
+```sh
+claude mcp add ai-video-factory -e YS_LOCALE=it -- node /percorso/AI-Video-Factory/node_modules/tsx/dist/cli.mjs /percorso/AI-Video-Factory/apps/mcp/src/index.ts
+```
+
+Gli strumenti: `list_episodes`, `show_episode`, `get_script`, `get_activity`, `estimate_episode`, `create_episode`, `edit_narration`, `approve_episode`, `replan_shots`, `run_episode` (avvia la produzione in background fino alla prossima approvazione; può spendere denaro entro il budget) e `stop_run`. Gli episodi creati così si fermano a ogni approvazione; con `YS_LOCALE=it` i log e gli errori sono in italiano e i nuovi episodi sono narrati in italiano. Configurazione per Claude Desktop e dettagli nella [guida al server MCP](docs/MCP.md) (in inglese).
 
 ## Avvio rapido
 
@@ -347,6 +358,7 @@ Ogni agente qui sopra può girare su Claude o su un agente ACP, scelto per agent
 | Installare, configurare o aggiornare | [Per iniziare](docs/GETTING_STARTED.md) |
 | Creare e rivedere episodi nel browser | [Studio](docs/STUDIO.md) |
 | Eseguire la produzione dal terminale | [CLI](docs/CLI.md) |
+| Gestire la produzione da Claude Code o Claude Desktop | [Server MCP](docs/MCP.md) |
 | Esplorare stili, animazione e comportamento della produzione | [Funzionalità di produzione](docs/FEATURES.md) |
 | Trovare gli strumenti di modifica, fonti e revisione qualità | [Indice della documentazione](docs/README.md) |
 | Lavorare sul codice o sui rilasci | [Sviluppo](docs/DEVELOPMENT.md) |

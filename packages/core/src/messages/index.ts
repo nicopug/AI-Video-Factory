@@ -12,6 +12,7 @@ import { PIPELINE_MESSAGES } from "./pipeline.ts";
 import { STUDIO_MESSAGES } from "./studio.ts";
 import { DOCTOR_MESSAGES } from "./doctor.ts";
 import { CLI_MESSAGES } from "./cli.ts";
+import { MCP_MESSAGES } from "./mcp.ts";
 
 /** Arayüz ve günlük dilleri; katalogdaki her girdi hepsini taşır. */
 export const MESSAGE_LOCALES = ["tr", "en", "it"] as const;
@@ -29,6 +30,7 @@ export const MESSAGES = {
   ...STUDIO_MESSAGES,
   ...DOCTOR_MESSAGES,
   ...CLI_MESSAGES,
+  ...MCP_MESSAGES,
 } as const satisfies MessageTexts;
 
 export type MessageId = keyof typeof MESSAGES;
